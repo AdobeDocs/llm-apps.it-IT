@@ -1,10 +1,10 @@
 ---
 title: Creare l’app
 description: Crea un’app Adobe LLM in Ambiente playground dal tuo sito web o con i tuoi archivi aggiunti a Cloud Manager.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: cb0a377f77718998dbadf839cbc8337fc81f6f75
 workflow-type: tm+mt
-source-wordcount: '2462'
-ht-degree: 1%
+source-wordcount: '2451'
+ht-degree: 0%
 ---
 
 # Creare l’app {#create-first-app}
@@ -29,7 +29,6 @@ Apri [App Adobe LLM](https://experience.adobe.com/llm-apps). La pagina di benven
 | Fornisci | Un nome di app, l’URL del tuo sito web, un programma AEM e un’area dati. | Due archivi aggiunti a [!DNL Cloud Manager], un nome app e un&#39;area dati. |
 | Archivi | Adobe li crea e li ospita su [!DNL GitHub]. Puoi invitare i collaboratori a lavorare con loro. | Archivi, in data [!DNL GitHub], [!DNL GitHub Enterprise], [!DNL GitLab], [!DNL Bitbucket] o [!DNL Azure DevOps]. |
 | Azioni | Adobe analizza il sito web, genera le azioni, le esamina e distribuisce automaticamente l’app in Stage, di solito in 30-40 minuti. | Puoi avviare la generazione dell’azione dalla pagina dell’app, oppure creare autonomamente le azioni, quindi rivederle e distribuirle. |
-| Passaggio successivo | [Verifica l&#39;app](#use-the-playground) con il collegamento di prova. | [Crea azioni](/help/guides/creating-actions.md). |
 
 L’interfaccia utente descrive Playground come un ambiente sandbox: il sito web di produzione, le applicazioni e le configurazioni esistenti non vengono modificate. Lo spostamento di un’app Playground nei tuoi archivi non è ancora disponibile. Vedi [Sposta nei tuoi archivi](#move-to-your-own-repositories).
 
@@ -106,7 +105,7 @@ Nella pagina iniziale, selezionare **[!UICONTROL Crea app LLM]**. Puoi anche sel
 
 - Accedi al programma [!DNL Cloud Manager] a cui apparterrà l&#39;app.
 - Due archivi, uno per i gestori di azioni e uno per i widget. Gli archivi vuoti vanno bene, incluso un archivio che contiene solo il README il suo host Git creato.
-- Entrambi gli archivi [aggiunti a Cloud Manager](https://experienceleague.adobe.com/it/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) come archivi privati, con proprietà convalidata e stato **Pronto**. [!DNL Cloud Manager] deve essere in grado di scrivervi; un token di accesso di sola lettura non è sufficiente.
+- Entrambi gli archivi [aggiunti a Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) come archivi privati, con proprietà convalidata e stato **Pronto**. [!DNL Cloud Manager] deve essere in grado di scrivervi; un token di accesso di sola lettura non è sufficiente.
 
 Vengono elencati solo gli archivi che ospiti personalmente. Gli archivi ospitati da Adobe in [!DNL Cloud Manager] non sono supportati.
 
