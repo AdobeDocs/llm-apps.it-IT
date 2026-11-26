@@ -1,9 +1,9 @@
 ---
 title: Campi azione e widget
 description: Definizioni dei campi per metadati di azioni, parametri, widget, CSP e autorizzazioni nelle app Adobe LLM.
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '1173'
+source-wordcount: '1197'
 ht-degree: 2%
 ---
 
@@ -125,7 +125,7 @@ L’informativa sulla sicurezza dei contenuti controlla quali domini esterni l�
 
 ## Campi dell’estensione ChatGPT {#chatgpt-extension-fields}
 
-Queste impostazioni facoltative sono solo ChatGPT e non configurano Claude o altre piattaforme LLM. La disponibilità varia in base al client ChatGPT. Per i requisiti e i passaggi, consulta [Configurare le estensioni ChatGPT](/help/guides/chatgpt-extensions.md).
+Queste impostazioni facoltative utilizzano i metadati dell’estensione OpenAI. I punti di ingresso globali funzionano anche in [!DNL Claude] utilizzando gli stessi metadati e la stessa configurazione di `openai/`. Questa compatibilità non si estende alle altre impostazioni in questa sezione. La disponibilità varia in base all&#39;host e al client. Per i requisiti e i passaggi, consulta [Configurare le estensioni ChatGPT](/help/guides/chatgpt-extensions.md).
 
 ### Punti di ingresso e icone delle azioni
 
@@ -133,7 +133,7 @@ I punti di ingresso richiedono un widget. Selezionate una combinazione di Global
 
 | Campo | Descrizione |
 |---|---|
-| **Dove gli utenti possono aprire questa app** | Caselle di controllo per Globale (schermo intero dalla navigazione), Thread (una scheda di contenuto lato conversazione) e File (un visualizzatore personalizzato per le estensioni di file corrispondenti). È possibile selezionare più tipi |
+| **Dove gli utenti possono aprire questa app** | Caselle di controllo per Global (apertura diretta dalla navigazione ChatGPT o Claude Artifacts), Thread (scheda di contenuto lato conversazione ChatGPT) e File (visualizzatore personalizzato per le estensioni di file corrispondenti in ChatGPT). È possibile selezionare più tipi |
 | **URL icona** | Icona azione opzionale condivisa dai relativi punti di ingresso. Accetta un URL HTTP(S) o un URI di dati; preferisci un URL immagine HTTPS pubblico. La modifica o la cancellazione dell’URL sostituisce tutte le varianti di icona salvate |
 | **Estensioni file** | Almeno un&#39;estensione, ad esempio `.csv`, per un punto di ingresso file. Se omesso, l’editor aggiunge un punto iniziale |
 

@@ -1,9 +1,9 @@
 ---
 title: Testare l’app LLM come connettore Claude
 description: Crea un connettore Claude dall’URL del server MCP delle app Adobe LLM e testalo in una conversazione.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '690'
+source-wordcount: '754'
 ht-degree: 0%
 ---
 
@@ -21,7 +21,9 @@ Per un&#39;app con azioni pubbliche e protette, [!DNL Claude] supporta l&#39;acc
 
 ## Requisiti del piano
 
-I connettori personalizzati che utilizzano MCP remoto sono disponibili per piani Gratuiti, Pro, Max, Team ed Enterprise. Gli account gratuiti supportano un connettore personalizzato. In Team ed Enterprise, un proprietario autorizzato aggiunge il connettore per l&#39;organizzazione prima che i membri si connettano a essa. Anche i ruoli personalizzati dell’organizzazione possono concedere tale autorizzazione.
+I connettori personalizzati che utilizzano MCP remoto sono disponibili per piani Gratuiti, Pro, Max, Ultra, Team ed Enterprise. Gli account gratuiti supportano un connettore personalizzato. In Team ed Enterprise, un proprietario autorizzato aggiunge il connettore per l&#39;organizzazione prima che i membri si connettano a essa. Anche i ruoli personalizzati dell’organizzazione possono concedere tale autorizzazione.
+
+**I punti di ingresso globali** richiedono **Pro, Max, Ultra, Team o Enterprise** con la [nuova esperienza Claude](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude); non disponibile gratuitamente.
 
 Consulta le [istruzioni correnti del connettore personalizzato di Claude](https://claude.com/docs/connectors/custom/add-unlisted) per i controlli del piano e dell&#39;organizzazione. L’endpoint MCP remoto deve essere raggiungibile dall’infrastruttura di Claude, non solo dal browser locale.
 
@@ -71,6 +73,8 @@ Verifica che:
 - I controlli widget funzionano come previsto.
 
 Per l’autenticazione mista, chiama prima un’azione pubblica senza accedere. Quindi invoca un&#39;azione protetta, completa la richiesta di accesso e verifica che la stessa richiesta abbia esito positivo in seguito. Verifica anche le autorizzazioni mancanti e l’input non valido.
+
+Se hai configurato un punto di ingresso **Global** in **[!UICONTROL ChatGPT Extensions]**, verifica anche l&#39;apertura diretta da **[!UICONTROL Artifact]** dopo aver connesso l&#39;app. Claude riconosce gli stessi metadati `openai/` solo per i punti di ingresso globali. Consulta [configurazione e test di entrypoint](/help/guides/chatgpt-extensions.md#test-global-thread).
 
 Dopo aver modificato l’app, ridistribuisci e ripeti i test interessati. Se devi modificare le impostazioni di autenticazione salvate di un connettore, [!DNL Claude] potrebbe richiedere di rimuovere e aggiungere nuovamente il connettore.
 
