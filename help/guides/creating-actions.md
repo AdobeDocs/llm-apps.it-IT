@@ -1,9 +1,9 @@
 ---
 title: Creare azioni
 description: Genera azioni di Adobe LLM App da un sito Web pubblico, segui l’avanzamento della generazione, rivedi il lavoro generato o scegli la creazione manuale delle azioni.
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1047'
+source-wordcount: '1074'
 ht-degree: 0%
 ---
 
@@ -15,13 +15,16 @@ ht-degree: 0%
 
 Le azioni sono le funzionalità offerte dall’app all’interno di una conversazione LLM, ad esempio la ricerca di prodotti, il controllo della disponibilità o la prenotazione di un servizio. L&#39;handler di ogni azione esegue l&#39;operazione e un widget facoltativo presenta il risultato.
 
-Dopo la [configurazione dell&#39;infrastruttura](/help/guides/create-app.md), scegli come creare azioni dalla pagina dell&#39;app. La generazione automatica è disponibile sia con l&#39;infrastruttura gestita [!DNL LLM Apps] che con i propri archivi.
+Il modo in cui ottieni le azioni dipende da come [hai creato l&#39;app](/help/guides/create-app.md):
 
-**In questa guida:** scopri come generare azioni dal tuo sito Web o crearle autonomamente. Per la generazione automatica, avvia il processo e controlla i risultati prima di distribuire e testare l’app.
+- **App Playground:** la piattaforma genera le azioni dal sito Web immesso, le rivede e distribuisce automaticamente l&#39;app in Stage. Passa a [Rivedi le azioni generate](#review-generated-actions) per verificarle o modificarle.
+- **App con archivi personalizzati:** scegli come creare azioni dalla pagina dell&#39;app, come descritto di seguito.
+
+**In questa guida:** scopri come generare azioni dal tuo sito Web o crearle autonomamente e come rivedere le azioni generate prima di distribuire e testare l&#39;app.
 
 ## Scegli come creare le azioni
 
-Apri l’app. Se Adobe sta ancora preparando la propria infrastruttura, attendi il completamento della configurazione.
+Questa scelta si applica alle app con archivi personalizzati. Apri la pagina dell’app.
 
 Nella sezione **[!UICONTROL Azioni]**, **[!UICONTROL Come desideri che vengano create le azioni?]** offre due opzioni:
 
@@ -30,7 +33,7 @@ Nella sezione **[!UICONTROL Azioni]**, **[!UICONTROL Come desideri che vengano c
 | **[!UICONTROL Genera azioni automaticamente]** | Desideri che la piattaforma analizzi il tuo sito web e generi azioni suggerite, codice del gestore, test e widget. Questo è il punto di partenza consigliato. |
 | **[!UICONTROL Io stesso creerò le azioni]** | Desideri definire ogni azione e fornirne l’implementazione autonomamente. |
 
-La scelta dell’infrastruttura nella procedura guidata di creazione dell’app non comporta la selezione automatica di nessuna di queste opzioni.
+La creazione dell’app non seleziona nessuna di queste opzioni.
 
 ## Generare azioni da un sito Web {#generate-from-website}
 
@@ -77,7 +80,7 @@ Esamina ogni azione suggerita prima della distribuzione. Conferma che rappresent
 1. Nella pagina **[!UICONTROL Azioni]**, seleziona **[!UICONTROL Rivedi]** per un&#39;azione pronta.
 2. Rivedi la descrizione dell’azione, i parametri di input, le annotazioni, la visibilità e il gestore generato.
 3. Rivedi la configurazione del widget e l&#39;anteprima, se l&#39;azione ha un widget.
-4. Esamina il codice e i test generati. Con l&#39;infrastruttura gestita [!DNL LLM Apps], la piattaforma apre le richieste di pull; con i propri archivi, invia un ramo a ciascun archivio. Scopri cosa è il comportamento di esempio e cosa deve essere sostituito con integrazioni reali.
+4. Esamina il codice e i test generati. In un’app Playground, la piattaforma apre le richieste pull; con i tuoi archivi, invia un ramo a ciascun archivio. Scopri cosa è il comportamento di esempio e cosa deve essere sostituito con integrazioni reali.
 5. Quando l&#39;azione è pronta, selezionare **[!UICONTROL Contrassegna come revisionato]**.
 6. Torna all’elenco delle azioni e ripeti per le azioni rimanenti.
 
@@ -85,7 +88,7 @@ L&#39;editor delle azioni salvate separa **[!UICONTROL Dettagli azione]**, **[!U
 
 ![Revisione azioni generata: il ramo inviato spiega come viene unito, con le schede dell&#39;editor e Contrassegna come revisionato](/help/assets/guide-creating-actions/generated-action-review.png)
 
-Selezionando **[!UICONTROL Contrassegna come revisionato]** le modifiche generate vengono unite se non rimangono bloccanti di unione: richieste pull con [!DNL LLM Apps] infrastruttura gestita, rami con i tuoi archivi. Se una richiesta di pull aperta blocca la revisione, risolvi il blocco e riprova. Non approvare un’implementazione con errori di generazione del codice o di unione non risolti.
+Se selezioni **[!UICONTROL Contrassegna come revisionato]**, le modifiche generate verranno unite se non rimangono bloccanti di unione: le richieste di pull in un&#39;app Playground verranno unite ai tuoi archivi. Se una richiesta di pull aperta blocca la revisione, risolvi il blocco e riprova. Non approvare un’implementazione con errori di generazione del codice o di unione non risolti.
 
 Con i tuoi archivi, il tuo team può anche unire il ramo con il proprio processo, ad esempio una richiesta di pull o unione, prima di selezionare **[!UICONTROL Contrassegna come revisionato]**. Se la piattaforma non è in grado di unire il ramo stesso, ad esempio perché il ramo di destinazione è protetto o il ramo presenta conflitti, la revisione mostra quale ramo unire in quale base. Uniscilo, quindi seleziona di nuovo **[!UICONTROL Contrassegna come revisionato]**.
 

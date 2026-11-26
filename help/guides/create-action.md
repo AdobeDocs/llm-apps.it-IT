@@ -1,9 +1,9 @@
 ---
 title: Creare un’azione da zero
-description: Definisci i metadati delle azioni, implementane il gestore, connetti un widget EDS, verificalo e implementalo con le app Adobe LLM.
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+description: Definisci un’azione nelle app Adobe LLM, quindi crea il gestore e il widget EDS con un assistente alla codifica AI oppure manualmente, testalo e implementalo.
+source-git-commit: a01299ed1498ad865a87dffed1d956e049a76586
 workflow-type: tm+mt
-source-wordcount: '1582'
+source-wordcount: '2431'
 ht-degree: 0%
 ---
 
@@ -17,21 +17,102 @@ ht-degree: 0%
 >
 >Questa guida presuppone una conoscenza di base di Adobe Edge Delivery Services (EDS). Se non si ha familiarità con EDS, prima di connettere un widget leggere l&#39;esercitazione per sviluppatori [EDS](https://www.aem.live/developer/tutorial) e [Esplorare i blocchi](https://www.aem.live/docs/exploring-blocks) per apprendere gli elementi essenziali, ovvero i blocchi, la funzione `decorate` e la struttura del progetto EDS.
 
-Aggiungi una funzionalità non creata dalla piattaforma. Definisci l&#39;azione in [!DNL LLM Apps], scrivi il relativo gestore nell&#39;archivio collegato e aggiungi un widget, se necessario.
+Aggiungi una funzionalità non creata dalla piattaforma. Definisci l&#39;azione in [!DNL LLM Apps], quindi genera il relativo gestore e, se l&#39;azione mostra un risultato visivo, il relativo widget.
 
-**In questa guida:** Scopri come definire un&#39;azione, implementarne il gestore e connettere un widget facoltativo. Verifica l’azione a livello locale, distribuisci l’app e prova l’azione in una piattaforma LLM supportata.
+**In questa guida:** scopri come creare una nuova azione con un assistente alla codifica AI, che scrive e controlla il gestore e il widget. Le sezioni successive spiegano ciascuna parte in dettaglio, per la revisione o per la creazione manuale dell’azione.
 
-Per la prima app, inizia con [Configurazione infrastruttura](/help/guides/create-app.md), quindi [Crea azioni](/help/guides/creating-actions.md). La guida alle azioni Crea spiega la generazione automatica da un sito web e la creazione manuale.
+Per la prima app, inizia con [Crea la tua app](/help/guides/create-app.md), quindi [Crea azioni](/help/guides/creating-actions.md). La guida alle azioni Crea spiega la generazione automatica da un sito web e la creazione manuale.
 
 ## Prima di iniziare
 
 Hai bisogno di:
 
-- Un&#39;app LLM esistente.
-- Un archivio di gestori collegato.
-- Clone locale del repository con le relative dipendenze installate.
-- Un progetto EDS se l’azione visualizza un widget.
-- Un’API o un’origine dati chiara per i risultati di produzione.
+- Un&#39;app LLM.
+- Accesso al gestore dell’app e agli archivi EDS. Per un&#39;app Playground, [invitarti come collaboratore](/help/guides/create-app.md#playground-repository-access).
+
+## Integrazione di un’azione
+
+Un’azione è composta da un massimo di quattro parti, ciascuna in una posizione diversa:
+
+| Parte | Dove vive | Effetto |
+|---|---|---|
+| Metadati azione | [!DNL LLM Apps] UI | Nome, identificatore del codice, descrizione, parametri di input e impostazioni del widget. La piattaforma LLM utilizza la descrizione per decidere quando invocare l’azione. |
+| Gestore | Archivio gestore, `actions/<code-identifier>/index.js` | Viene eseguito quando la piattaforma LLM chiama l’azione. Restituisce testo in `content` e dati per il widget in `structuredContent`. |
+| Blocco widget | Archivio EDS, `blocks/<code-identifier>/` | Esegue il rendering di `structuredContent` del gestore nella piattaforma LLM. |
+| Pagina widget | Contenuto EDS, pubblicato | Una pagina che contiene il blocco. L&#39;URL corrisponde all&#39;**[!UICONTROL URL widget]** dell&#39;azione. |
+
+Quando il prompt di un utente corrisponde all’azione, la piattaforma LLM chiama il gestore. Quindi carica la pagina widget e trasmette il risultato del gestore al blocco. Per un&#39;azione di solo testo sono necessari solo i metadati e il gestore.
+
+## Creare l’azione con un assistente alla codifica AI {#build-with-ai}
+
+Ogni repository del gestore include un&#39;abilità agente, `llm-apps-action-author`, in `.claude/skills/`. Un’abilità agente è un insieme di istruzioni e script caricati da un assistente alla codifica AI per un’attività corrispondente. Dato l’identificatore del codice e i parametri di input dell’azione, l’abilità indirizza l’assistente a:
+
+- Scrivere il gestore, i relativi test e un input di esempio.
+- Scrivere il blocco del widget EDS in modo che legga esattamente i dati restituiti dal gestore.
+- Esegui i controlli: test, lint e un controllo del contratto tra il gestore e il blocco.
+- Indicare i passaggi rimanenti in [!DNL LLM Apps] e il contenuto EDS, con gli URL compilati.
+
+Per creare un&#39;azione con un assistente:
+
+1. Creare l&#39;azione in [!DNL LLM Apps] come descritto in [Creare i metadati dell&#39;azione](#create-the-action-metadata). Osserva l&#39;**[!UICONTROL identificatore del codice]** e i parametri di input. Se non sai come descrivere l’azione, chiedi aiuto all’assistente per la descrizione prima di salvare.
+1. Clonare il repository del gestore e il repository EDS nella stessa cartella padre:
+
+   ```text
+   my-app/        ← handler repository
+   my-app-eds/    ← EDS repository
+   ```
+
+   L&#39;abilità trova un archivio EDS denominato come l&#39;archivio del gestore con un suffisso `-eds`. In caso contrario, includere il percorso dell&#39;archivio EDS nel prompt.
+
+1. Apri l’archivio del gestore nell’assistente alla codifica AI. Se l&#39;assistente non carica automaticamente le abilità da `.claude/skills/`, avviare la richiesta con &quot;Leggi `.claude/skills/llm-apps-action-author/SKILL.md` e seguirla&quot;.
+1. Immetti un prompt che denomini l’identificatore del codice, i parametri di input, se l’azione ha un widget e cosa deve fare. Vedi gli esempi di seguito.
+1. Esamina le modifiche e il riepilogo. Quindi completa i passaggi elencati dall&#39;assistente: invia entrambi gli archivi, [pubblica la pagina del widget](#publish-the-widget-page), imposta gli URL del widget e [distribuisci e verifica](#deploy-and-test).
+
+### Esempi di prompt
+
+Azione con un widget che chiama un’API:
+
+```text
+I created the action search-products in LLM Apps. Its parameters are category
+(string, optional) and query (string, optional). Implement the handler: call the
+product API whose origin is in the PRODUCT_API_ORIGIN app variable and return the
+matching products. Create its EDS widget block in ../my-app-eds that shows the
+products as cards.
+```
+
+Azione segnaposto, per provare prima il flusso end-to-end:
+
+```text
+I created the action savings-calculator with no parameters. Write a placeholder
+handler and a static EDS widget block for it.
+```
+
+Azione solo testo:
+
+```text
+Implement the text-only action order-status. It takes order_id (string, required)
+and returns the order status as text. It has no widget.
+```
+
+Azione non ancora esistente:
+
+```text
+I want an action that compares two products side by side. Walk me through creating
+it in LLM Apps, help me write its description, then implement it.
+```
+
+Modifica di un&#39;azione esistente:
+
+```text
+I added the parameter max_results (integer, optional) to search-products in
+LLM Apps. Update the handler, tests, and widget block.
+```
+
+>[!IMPORTANT]
+>
+>Esaminare il codice generato prima di unirlo, come si farebbe per esaminare qualsiasi contributo. L’assistente crea un punto di partenza funzionante e testato; il comportamento di produzione, come la gestione degli errori per l’API e il design finale del widget, è di tua responsabilità.
+
+Il resto di questa guida spiega nel dettaglio ogni passaggio. Utilizzala per rivedere il lavoro dell’assistente o per creare l’azione manualmente.
 
 ## Pianificare l’azione
 
@@ -60,7 +141,7 @@ Widget: product cards
 
 Mantieni separate le attività correlate ma diverse. Utilizza azioni separate per la ricerca dei prodotti e l’acquisto dei prodotti, in quanto le attività hanno requisiti diversi in termini di input, rischi e conferma.
 
-## Creare i metadati dell’azione
+## Creare i metadati dell’azione {#create-the-action-metadata}
 
 Apri l&#39;app e seleziona **[!UICONTROL Azioni]**, quindi seleziona **[!UICONTROL Crea azione]**.
 
@@ -190,7 +271,7 @@ In **[!UICONTROL Configurazione CSP]**, aggiungi solo le origini necessarie al w
 
 ![Crea nuova azione - Configurazione CSP con elenchi di domini di URI di base, di risorse, di connessione, di frame e di reindirizzamento](/help/assets/guide-create-action/widget-csp.png)
 
-Se il progetto EDS o la pagina del widget non esiste ancora, completa [Porta il tuo progetto EDS](/help/guides/bring-your-own-eds.md), quindi torna all&#39;azione.
+Se la pagina del widget non esiste ancora, per il momento lascia vuoti gli URL del modello. Completali dopo aver [pubblicato la pagina del widget](#publish-the-widget-page).
 
 ## Salva l’azione
 
@@ -388,21 +469,110 @@ Utilizzare MCP Inspector o `curl` per:
 3. Verificare `content` e `structuredContent`.
 4. Verifica richieste non valide e vuote.
 
-## Connetti e verifica il widget
+## Creare il blocco del widget {#build-the-widget-block}
 
-Se l’azione ha un widget:
+Ignora questa sezione per un&#39;azione di solo testo.
 
-1. Fare in modo che il widget legga `structuredContent` del gestore.
-2. Eseguire il rendering di valori esterni con API DOM sicure come `textContent`.
-3. Aggiungi stati di caricamento, vuoto ed errore.
-4. Visualizzare localmente l&#39;anteprima della pagina EDS.
-5. Verifica gli URL CSP, CORS e widget.
+Il widget è un blocco Edge Delivery Services nell&#39;archivio EDS. Denomina la cartella dei blocchi dopo l’identificatore del codice dell’azione:
 
-Vedi [Porta il tuo progetto EDS](/help/guides/bring-your-own-eds.md).
+```text
+blocks/
+└── search-products/
+    ├── search-products.js
+    └── search-products.css
+```
 
-## Distribuzione e test
+La pagina widget carica il blocco con questo nome, pertanto i nomi devono corrispondere esattamente.
 
-1. Esegui il commit e invia le modifiche al gestore e al widget.
+Il blocco esporta la funzione EDS `decorate` standard. Nella piattaforma LLM, lo script widget `aem-embed.js` passa un bridge come secondo argomento e il blocco legge il risultato del gestore da `bridge.toolResult`:
+
+```javascript
+// Sample data with the same shape as the handler's structuredContent.
+const PREVIEW_RESULT = {
+  products: [{ id: 'P-100', name: 'Product A', price: '$20' }],
+  total: 1
+};
+
+function render(block, data, isError) {
+  const products = Array.isArray(data?.products) ? data.products : [];
+  if (isError || products.length === 0) {
+    const message = document.createElement('p');
+    message.textContent = isError ? 'Product search is unavailable.' : 'No matching products were found.';
+    block.replaceChildren(message);
+    return;
+  }
+  const list = document.createElement('ul');
+  products.forEach((product) => {
+    const item = document.createElement('li');
+    item.textContent = `${product.name} – ${product.price}`;
+    list.append(item);
+  });
+  block.replaceChildren(list);
+}
+
+export default async function decorate(block, bridge) {
+  const live = bridge?.isConnected && bridge.hostContext?.preview !== true;
+  if (!live) {
+    render(block, PREVIEW_RESULT, false);
+    return;
+  }
+  const result = await bridge.toolResult;
+  render(block, result?.structuredContent, result?.isError);
+  bridge.autoResize(block);
+}
+```
+
+Segui queste regole:
+
+- Leggere gli stessi nomi di proprietà restituiti dal gestore in `structuredContent`. Qui il gestore restituisce `products` e `total`.
+- Mantieni `PREVIEW_RESULT` nella stessa forma del risultato reale del gestore. L’anteprima mostra quando non è connessa alcuna piattaforma LLM.
+- Controllare `bridge?.isConnected` prima di utilizzare il bridge. Una visualizzazione di pagina EDS diretta non dispone di un bridge connesso e `toolResult` non viene mai risolto senza tale bridge.
+- Mostra stati vuoti ed errori, non un widget vuoto.
+- Eseguire il rendering di valori esterni con API DOM sicure come `textContent`. Non concatenare dati esterni in HTML.
+- Eseguire l&#39;ambito del CSS del blocco alla classe del blocco, ad esempio `.search-products`.
+
+Per visualizzare in anteprima il blocco con i relativi dati di esempio, avviare il server EDS locale nell&#39;archivio EDS:
+
+```bash
+npx -y @adobe/aem-cli up
+```
+
+Quindi apri `http://localhost:3000/tools/widget-preview.html?block=search-products`. I progetti EDS generati includono questa pagina di anteprima, che non richiede una pagina di contenuto.
+
+Per l&#39;API del bridge completo, ad esempio gli stili host, i messaggi di follow-up e la chiamata di un&#39;altra azione, vedere [Personalizzare un widget generato](/help/guides/widgets.md).
+
+## Pubblicare la pagina del widget {#publish-the-widget-page}
+
+Ignora questa sezione per un&#39;azione di solo testo.
+
+1. Eseguire il commit e inviare il blocco all&#39;archivio EDS. L&#39;unione al ramo `main` pubblica il codice di blocco.
+1. Nell&#39;origine di contenuto EDS, creare una pagina per il widget. Le azioni generate utilizzano il percorso `/eds-widgets/<code-identifier>-demo`, ad esempio `/eds-widgets/search-products-demo`.
+1. Aggiungi una tabella alla pagina. La singola cella di intestazione è il nome del blocco, che è l’identificatore del codice:
+
+   | search-products |
+   |---|
+   |   |
+
+1. Visualizza l’anteprima e pubblica la pagina.
+1. Verificare che l&#39;aggiunta di `.plain.html` all&#39;URL della pagina restituisca la pagina e che contenga il blocco `search-products`.
+
+Apri l&#39;azione in [!DNL LLM Apps] e seleziona **[!UICONTROL Dettagli widget LLM]**. In **[!UICONTROL URL modello]**, immetti:
+
+```text
+Script URL:
+https://main--<repo>--<owner>.aem.page/scripts/aem-embed.js
+
+Widget URL:
+https://main--<repo>--<owner>.aem.page/eds-widgets/search-products-demo
+```
+
+Utilizza l’origine in cui il sito EDS fornisce la pagina. Il nome del sito EDS può differire dai nomi dell’archivio GitHub e dei proprietari. Aggiungi l&#39;origine ai domini di connessione e risorsa **[!UICONTROL Configurazione CSP]**, oltre a qualsiasi altra origine da cui il widget viene caricato. Seleziona **[!UICONTROL Salva modifiche]**.
+
+Le impostazioni del widget salvate diventano effettive alla distribuzione successiva.
+
+## Distribuzione e test {#deploy-and-test}
+
+1. Esegui il commit e invia le modifiche al gestore. Per un’azione widget, conferma che il blocco sia unito e che la pagina widget sia pubblicata.
 2. [Distribuisci l&#39;app](/help/guides/deploy-your-app.md) nell&#39;area di visualizzazione.
 3. Verifica l&#39;app in [ChatGPT](/help/guides/test-in-chatgpt.md) o [Claude](/help/guides/test-in-claude.md).
 4. Verifica la selezione dell’azione con prompt corrispondenti all’azione e prompt non correlati che non la richiedono.

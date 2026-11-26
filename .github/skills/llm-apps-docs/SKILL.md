@@ -1,9 +1,9 @@
 ---
 name: llm-apps-docs
 description: Crea, rivedi e convalida la documentazione delle app Adobe LLM, applica gli standard editoriali e acquisisci le schermate correnti dell’interfaccia utente tramite l’automazione del browser. Utilizza per articoli, navigazione, schermate e bundle di revisione offline di llm-apps.en.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1382'
+source-wordcount: '1464'
 ht-degree: 0%
 ---
 
@@ -40,8 +40,9 @@ solo il comportamento supportato dalle prove disponibili.
 
 ## Regole di authoring
 
-- Guidare gli utenti alle prime **impostazioni infrastruttura**, quindi **azioni creazione**. La procedura guidata Crea-app imposta solo l&#39;infrastruttura; **[!UICONTROL Genera azioni automaticamente]** e **[!UICONTROL Genera le mie azioni]** avviano la generazione di azioni basate su sito Web successivamente, dalla pagina dell&#39;app. Utilizza l&#39;infrastruttura gestita **LLM Apps** per l&#39;opzione con etichetta **[!UICONTROL Gestiamola]** nell&#39;interfaccia utente.
-- Descrivere l&#39;infrastruttura gestita delle app LLM in modo neutro in base alla creazione e alla gestione dell&#39;infrastruttura da parte di Adobe. Non etichettarlo come versione di prova, configurazione temporanea o opzione non di sola produzione e non fare dichiarazioni non confermate sull’idoneità alla produzione.
+- Guidare gli utenti nuovi tramite **Crea la tua app**. La pagina di benvenuto offre **[!UICONTROL Prova in Playground]** (un&#39;app Playground: Adobe ospita gli archivi, genera azioni da un sito Web, li esamina e distribuisce automaticamente in Stage) e **[!UICONTROL Crea app LLM]** (una procedura guidata in tre passaggi con gli archivi dell&#39;utente aggiunti a Cloud Manager). Per le app con i propri archivi, **[!UICONTROL Genera automaticamente azioni]** e **[!UICONTROL Genera le mie azioni]** avviano la generazione di azioni basate sul sito Web successivamente, dalla pagina dell&#39;app; continua con **Crea azioni**.
+- Chiama l&#39;opzione ospitata da Adobe come **Ambiente playground** (precedentemente &quot;infrastruttura gestita delle app LLM&quot; / **Gestiamola**, che non esiste più nell&#39;interfaccia utente). Descrivilo con le affermazioni dell’interfaccia utente: un’app pronta per il test in un ambiente sandbox che non modifica il sito web di produzione, le applicazioni o le configurazioni e che la migrazione di un’app Playground ai propri archivi non è ancora disponibile. Non fare altre affermazioni sull&#39;idoneità alla produzione.
+- Gli utenti di Playground ottengono essi stessi l&#39;accesso all&#39;archivio in **[!UICONTROL Impostazioni]** > **[!UICONTROL Generale]** > **[!UICONTROL Accesso all&#39;archivio]** (collaboratori GitHub). Non chiedere loro di richiedere l&#39;accesso al codice.
 - Organizza la navigazione tra percorsi di utenti e risultati, non tra gli argomenti relativi all’implementazione.
 - All&#39;inizio di ogni guida, utilizzare **In questa guida:** seguito da una o due frasi in linguaggio semplice che illustrano l&#39;attività e il passaggio successivo. Preferisci &quot;Scopri come...&quot; sulle promesse del futuro. Non utilizzare etichette **Percorso:** o elenchi di passaggi separati da freccia.
 - Non utilizzare nomi in codice interni (ad esempio, &quot;Agente di onboarding&quot;) nei documenti rivolti al cliente; tale funzionalità non viene mai esposta nell’interfaccia utente del prodotto. Descrivilo genericamente (ad esempio, &quot;la piattaforma&quot;) e utilizza la copia corrente esatta dell&#39;interfaccia utente, ad esempio **[!UICONTROL Genera le mie azioni]** per i controlli.

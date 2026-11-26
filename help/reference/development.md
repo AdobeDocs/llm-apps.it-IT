@@ -1,9 +1,9 @@
 ---
 title: Sviluppo e test del gestore locale
 description: Struttura del progetto del gestore, comandi server locali, test MCP e unit test per le app Adobe LLM.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '677'
+source-wordcount: '680'
 ht-degree: 0%
 ---
 
@@ -21,7 +21,7 @@ Utilizza questo riferimento durante lo sviluppo locale di gestori. Per il contra
 - npm.
 - Clone locale dell&#39;archivio del gestore collegato.
 
-Per l&#39;infrastruttura gestita [!DNL LLM Apps], richiedere l&#39;accesso all&#39;archivio prima di seguire questo riferimento. L’esecuzione del gestore locale non richiede le credenziali di Adobe, ma i servizi protetti a monte richiedono ancora il proprio accesso autorizzato.
+Per un&#39;app Playground, [invitarti come collaboratore](/help/guides/create-app.md#playground-repository-access) prima di seguire questo riferimento. L’esecuzione del gestore locale non richiede le credenziali di Adobe, ma i servizi protetti a monte richiedono ancora il proprio accesso autorizzato.
 
 ## Struttura del progetto
 

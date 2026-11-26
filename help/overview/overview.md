@@ -1,9 +1,9 @@
 ---
 title: Panoramica delle app Adobe LLM
 description: Scopri cos’è un’app Adobe LLM, come funziona e come iniziare a creare la tua app.
-source-git-commit: 5a0959012e11cc46850cb5efd6e48e5258e54b0f
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '604'
+source-wordcount: '631'
 ht-degree: 0%
 ---
 
@@ -47,7 +47,7 @@ La funzione lato server che viene eseguita quando la piattaforma LLM richiama un
 
 ### Widget {#widgets-eds}
 
-La risposta visiva mostrata con la risposta di LLM, ad esempio una scheda, un carosello o una tabella. I widget generati sono blocchi in un archivio [!DNL Edge Delivery Services] (EDS). Con l&#39;infrastruttura gestita [!DNL LLM Apps], Adobe prepara e ospita automaticamente l&#39;archivio. In alternativa, puoi collegare il tuo archivio.
+La risposta visiva mostrata con la risposta di LLM, ad esempio una scheda, un carosello o una tabella. I widget generati sono blocchi in un archivio [!DNL Edge Delivery Services] (EDS). In un’app Playground, Adobe prepara e ospita l’archivio per te. In alternativa, puoi collegare il tuo archivio.
 
 ### Server MCP
 
@@ -71,10 +71,10 @@ Per informazioni tecniche su cosa generare e come funzionano i componenti insiem
 
 ## Introduzione {#choose-your-journey}
 
-La creazione di un’app e delle relative azioni è un passaggio separato:
+Crea la tua app in tre passaggi:
 
-1. [Configura l&#39;infrastruttura](/help/guides/create-app.md). Utilizza l&#39;infrastruttura gestita [!DNL LLM Apps] per una configurazione rapida oppure i tuoi archivi aggiunti a [!DNL Cloud Manager].
-2. [Crea le tue azioni](/help/guides/creating-actions.md). Chiedi alla piattaforma di analizzare il tuo sito web e generare azioni, o creale tu stesso.
+1. [Crea la tua app](/help/guides/create-app.md). Seleziona **[!UICONTROL Prova in Playground]** per creare un&#39;app pronta per la prova dal sito Web oppure **[!UICONTROL Crea un&#39;app LLM]** per utilizzare i tuoi archivi aggiunti a [!DNL Cloud Manager].
+2. [Crea le tue azioni](/help/guides/creating-actions.md). Un’app Playground genera, rivede e distribuisce automaticamente le proprie azioni in Stage. Per un’app con i tuoi archivi, chiedi alla piattaforma di analizzare il tuo sito web e generare azioni, oppure creale tu stesso.
 3. [Distribuisci e verifica l&#39;app](/help/guides/deploy-your-app.md). Rivedi il lavoro generato, distribuiscilo nell’ambiente di staging e testa in una piattaforma LLM supportata.
 
 La generazione automatica offre un punto di partenza con un comportamento di esempio. Prima di rendere l&#39;app disponibile ai clienti, [connetti i gestori ai sistemi](/help/guides/customize-handler.md) e [personalizza i widget](/help/guides/widgets.md).

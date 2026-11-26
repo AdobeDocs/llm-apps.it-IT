@@ -1,9 +1,9 @@
 ---
 title: Autenticazione degli utenti finali con il proprio provider di identità
 description: Attiva l’autenticazione dell’utente finale per l’app Adobe LLM in modo che una piattaforma LLM supportata firmi l’utente con il provider di identità prima di richiamare azioni protette.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '2150'
+source-wordcount: '2151'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,7 @@ Attiva l’autenticazione quando un’azione deve sapere quale utente finale ric
 
 **In questa guida:** Scopri come connettere il provider di identità e scegliere quali azioni richiedono l&#39;accesso. Utilizza l’identità verificata nei gestori, distribuisci l’app e verifica l’accesso e le azioni protette.
 
-La configurazione dell’autenticazione è un’attività avanzata. Completa [Configurazione infrastruttura](/help/guides/create-app.md), [Crea azioni](/help/guides/creating-actions.md) e [Distribuisci prima l&#39;app](/help/guides/deploy-your-app.md).
+La configurazione dell’autenticazione è un’attività avanzata. Completa [Crea la tua app](/help/guides/create-app.md), [Crea azioni](/help/guides/creating-actions.md) e [Distribuisci prima l&#39;app](/help/guides/deploy-your-app.md).
 
 ## Come funziona
 

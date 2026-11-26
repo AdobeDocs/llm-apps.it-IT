@@ -2,10 +2,10 @@
 title: Portate con voi il vostro progetto Edge Delivery Services
 description: Collega un progetto esistente di Adobe Edge Delivery Services a un’azione di Adobe LLM Apps.
 hidefromtoc: true
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '900'
-ht-degree: 2%
+source-wordcount: '901'
+ht-degree: 1%
 ---
 
 # Crea un tuo progetto EDS {#bring-your-own-eds}
@@ -14,7 +14,7 @@ ht-degree: 2%
 >
 >Le app LLM sono disponibili per tutti i clienti di AEM Sites Cloud Service che desiderano sviluppare e gestire le proprie app. Una volta avviato il conteggio, ogni chiamata all’app verrà conteggiata nelle richieste di contenuto AEM Sites del cliente. Adobe annuncerà il tasso di misurazione e la data di inizio prima che il conteggio abbia effetto.
 
-Utilizzare questa guida per collegare un progetto Edge Delivery Services (EDS) esistente compatibile o per aggiungere un widget a un&#39;azione creata personalmente. Un progetto esistente è facoltativo. Se si imposta la propria infrastruttura, il percorso predefinito inizia con due archivi vuoti che la piattaforma inizializza durante la [configurazione dell&#39;infrastruttura](/help/guides/create-app.md).
+Utilizzare questa guida per collegare un progetto Edge Delivery Services (EDS) esistente compatibile o per aggiungere un widget a un&#39;azione creata personalmente. Un progetto esistente è facoltativo. Se utilizzi archivi personalizzati, il percorso predefinito inizia con due archivi vuoti che la piattaforma inizializza quando [crei l&#39;app](/help/guides/create-app.md#your-own-repositories).
 
 Se la piattaforma ha creato il widget automaticamente, segui [Personalizzare un widget generato](/help/guides/widgets.md). Il progetto generato include già la configurazione di file, blocchi, contenuti e azioni SDK descritta qui.
 
