@@ -1,7 +1,7 @@
 ---
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '2314'
+source-wordcount: '2435'
 ht-degree: 1%
 ---
 # Manifesto della schermata
@@ -15,7 +15,7 @@ Le clip non elaborate rimangono in `docs-captures/<run-id>/`. Pubblica solo visi
 PNG bonificati in `help/assets/`. Mantenere stabili i nomi dei file sottostanti quando
 aggiornamento delle immagini.
 
-## Configurazione dell’infrastruttura
+## Creare l’app
 
 Articolo: `/help/guides/create-app.md`
 
@@ -23,15 +23,24 @@ Directory di output: `help/assets/guide-infrastructure/`
 
 | Nome file | Stato e contesto utile | Testo alternativo consigliato |
 |---|---|---|
-| `setup-choice.png` | Inizia a usare **Gestiamolo** e **Utilizza la mia installazione di Cloud Manager**, callout sull&#39;opzione del repository personale | Creare l’app LLM: guida introduttiva con Gestione e utilizzo della configurazione di Cloud Manager |
-| `action-repository.png` | Programma e repository di Cloud Manager selezionati, **Archivio convalidato** | Configurazione dell’infrastruttura di azione: programma Cloud Manager e archivio selezionati |
-| `widget-source.png` | Origine widget con **Seleziona manualmente l&#39;archivio widget** (EDS Cloud Manager contrassegnato come Disponibile a breve) | Configurazione infrastruttura widget - Origine widget |
+| `create-options.png` | Intestazione pagina di benvenuto con **Crea app LLM** e **Prova in Playground** e relative didascalie; messaggio di saluto mascherato; callout su entrambi i pulsanti | Pagina di benvenuto - Crea un’app LLM e prova in Playground |
+| `playground-app-details.png` | Finestra di dialogo **Dettagli app**: nome del dispositivo, sito Web pubblico, **Abbiamo raggiunto il tuo sito Web.**, nessun programma selezionato; callout sull&#39;URL del sito Web e verifica sito Web. Elimina in seguito | Creare l’app LLM - Dettagli dell’app Playground con un URL del sito web selezionato |
+| `playground-home.png` | Pagina dell’app Playground dopo la configurazione: il percorso per il lancio, l’ambiente di test, le schede delle azioni generate, la distribuzione. URL dell’ambiente di test mascherato; callout su Copia URL, azioni di gestione, distribuzione | Pagina dell’app Playground: collegamento di test, azioni generate e Implementa |
+| `playground-repository-access.png` | Impostazioni > Generale: Accesso all’archivio (nomi mascherati) e all’archivio con la riga di invito delineata; nessun invito inviato | Impostazioni app - Accesso all’archivio |
+| `action-repository.png` | Programma e repository di Cloud Manager selezionati, **Archivio convalidato** (intestazione della procedura guidata ritagliata) | Configurazione dell’infrastruttura di azione: programma Cloud Manager e archivio selezionati |
+| `widget-source.png` | Origine widget con **Seleziona manualmente l&#39;archivio widget** (EDS di Cloud Manager contrassegnato come In arrivo; intestazione della procedura guidata ritagliata) | Configurazione infrastruttura widget - Origine widget |
 | `widget-repository.png` | Archivio widget non GitHub convalidato, **sito Edge Delivery Services** nota | Configurazione infrastruttura widget - Archivio widget convalidato e relativo sito EDS collegato |
-| `app-details.png` | Nome dell’app, programma AEM impostato dall’archivio, area dati Application Insights | Dettagli app: nome, programma AEM e area dati Approfondimenti applicazione |
 | `settings-repositories.png` | Impostazioni > Archivio con le schede dell’archivio Cloud Manager e il sito collegato | Impostazioni app - Sezione archivio |
-| `provisioning.png` | Installazione gestita delle app LLM approvate in corso | Configurazione dell’app: Adobe sta preparando l’infrastruttura |
 
-Ultima acquisizione (tutte tranne `provisioning.png` e `da-write-permissions.png`): 2026-11-13, Stage
+Ultima acquisizione di `create-options.png`, `playground-app-details.png`, `playground-home.png` e
+`playground-repository-access.png`: 2026-11-26, interfaccia utente locale (`main` in cd2e7ba) all&#39;interno di Stage Unified
+Shell (`experience-stage.adobe.com`), app di fissaggio Frescopa Playground. Non ancora verificato in produzione.
+Non acquisito: la pagina di avanzamento della configurazione di Playground (richiede la creazione di un’app) e il repository personalizzato
+**Dettagli app** passaggio (richiede la convalida dell&#39;archivio).
+
+Acquisizioni precedenti, con la vecchia intestazione della procedura guidata in quattro passaggi ritagliata da `action-repository.png` e
+`widget-source.png` il 26 novembre 2026:
+13/11/2026, Stage
 (`experience-stage.adobe.com/llm-apps`), azioni GitLab e archivi di widget con Porta il tuo
 Proprio Git. I valori di programma, archivio, sito e origine sono nascosti; i contorni rossi sono callout.
 Non acquisito: il percorso del widget GitHub (Installa sincronizzazione codice AEM, Convalida configurazione AEM). Non ancora

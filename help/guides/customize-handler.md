@@ -1,9 +1,9 @@
 ---
 title: Personalizzare un gestore di azioni generato
 description: Comprendi il contratto del gestore Adobe LLM Apps, sostituisci i dati di esempio generati e mantieni l’output del gestore allineato al relativo widget.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '895'
+source-wordcount: '897'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,7 @@ La piattaforma crea un gestore di lavoro per ogni azione generata. Il gestore re
 
 ## Trova il gestore generato
 
-Aprire l&#39;archivio del gestore connesso durante la [configurazione dell&#39;infrastruttura](/help/guides/create-app.md). Se si utilizza l&#39;infrastruttura gestita [!DNL LLM Apps], richiedere l&#39;accesso al codice prima di continuare.
+Apri l&#39;archivio del gestore connesso quando [hai creato l&#39;app](/help/guides/create-app.md). Per un&#39;app Playground, [invitati come collaboratore](/help/guides/create-app.md#playground-repository-access).
 
 ```text
 actions/
