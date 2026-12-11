@@ -2,12 +2,12 @@
 source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
 source-wordcount: '2435'
-ht-degree: 1%
+ht-degree: 2%
 ---
 # Manifesto della schermata
 
 Acquisire questi stati con l&#39;automazione del browser utilizzando
-[screenshot.md](screenshots.md). Seleziona i punti di controllo pertinenti per l’articolo;
+[screenshot.md](screenshots.md). Select i punti di controllo relativi all’articolo;
 questo manifesto non autorizza la creazione, la generazione, l&#39;approvazione o
 distribuzione.
 
@@ -21,7 +21,7 @@ Articolo: `/help/guides/create-app.md`
 
 Directory di output: `help/assets/guide-infrastructure/`
 
-| Nome file | Stato e contesto utile | Testo alternativo consigliato |
+| Nome file | Stato e contesto utile | Testo alternativo suggerito |
 |---|---|---|
 | `create-options.png` | Intestazione pagina di benvenuto con **Crea app LLM** e **Prova in Playground** e relative didascalie; messaggio di saluto mascherato; callout su entrambi i pulsanti | Pagina di benvenuto - Crea un’app LLM e prova in Playground |
 | `playground-app-details.png` | Finestra di dialogo **Dettagli app**: nome del dispositivo, sito Web pubblico, **Abbiamo raggiunto il tuo sito Web.**, nessun programma selezionato; callout sull&#39;URL del sito Web e verifica sito Web. Elimina in seguito | Creare l’app LLM - Dettagli dell’app Playground con un URL del sito web selezionato |
@@ -57,7 +57,7 @@ Articolo: `/help/guides/creating-actions.md`
 
 Directory di output: `help/assets/guide-creating-actions/`
 
-| Nome file | Stato e contesto utile | Testo alternativo consigliato |
+| Nome file | Stato e contesto utile | Testo alternativo suggerito |
 |---|---|---|
 | `build-choice.png` | Azioni di compilazione selezionate automaticamente, è stato inserito un sito Web pubblico e un controllo di avvio stabile, se incluso | Azioni: scegli la generazione automatica e immetti un sito web pubblico |
 | `generating.png` | Esecuzione della generazione, stima del tempo e azioni Vai a | Azioni: la generazione è in esecuzione |
@@ -78,7 +78,7 @@ Articolo: `/help/guides/create-action.md`
 
 Directory di output: `help/assets/guide-create-action/`
 
-| Nome file | Stato e contesto utile | Testo alternativo consigliato |
+| Nome file | Stato e contesto utile | Testo alternativo suggerito |
 |---|---|---|
 | `action-basic-info.png` | Dettagli azione: Cerca prodotti, il relativo identificatore di codice, la descrizione e i parametri `category` e `query` | Creare una nuova azione - Dettagli dell’azione con informazioni sull’azione e parametri di input |
 | `action-llm-settings.png` | Impostazioni LLM espanse: sola lettura, idempotente, annotazioni open-world, testi di stato, visibilità | Crea nuova azione - Impostazioni LLM |
@@ -97,7 +97,7 @@ Articolo: `/help/guides/authentication.md`
 
 Directory di output: `help/assets/guide-authentication/`
 
-| Nome file | Stato e contesto utile | Testo alternativo consigliato |
+| Nome file | Stato e contesto utile | Testo alternativo suggerito |
 |---|---|---|
 | `auth-core-settings.png` | Fase, autenticazione abilitata, `https://auth.example.com`, `catalog:read`, `profile:read` e impostazioni avanzate | Autenticazione: abilita l’autenticazione e completa le impostazioni principali |
 | `auth-per-action.png` | Azioni di staffaggio che mostrano Nessuno, Obbligatorio, Facoltativo e un ambito assegnato | Autenticazione: scegli una modalità di autenticazione e gli ambiti per ogni azione |
@@ -119,7 +119,7 @@ Directory di output: `help/assets/guide-app-variables/`
 Utilizza `GREETING_PREFIX` con `Good day` come valore di esempio e `Howdy` come
 valore di sostituzione. Non acquisire mai un valore di configurazione reale.
 
-| Nome file | Stato e contesto utile | Testo alternativo consigliato |
+| Nome file | Stato e contesto utile | Testo alternativo suggerito |
 |---|---|---|
 | `variables-empty.png` | Area di lavoro di staging vuota, selettore Workspace e Aggiungi | Variabili e segreti - Area di lavoro di staging vuota |
 | `add-variable-dialog.png` | Variabile GREETING_PREFIX non salvata e avviso di supporto segreto corrente | Aggiungi variabile o segreto - immetti GREETING_PREFIX e Good day |
@@ -143,7 +143,7 @@ registrati di seguito. Altri punti di controllo rimangono pianificati, non risor
 aggiungi i collegamenti alle immagini dell&#39;articolo fino a quando le clip reali non sono state bonificate e visualizzate
 rivisto.
 
-| Nome file | Stato e contesto utile | Testo alternativo consigliato |
+| Nome file | Stato e contesto utile | Testo alternativo suggerito |
 |---|---|---|
 | `extensions-tab.png` | Azione salvata e supportata da widget con le estensioni ChatGPT selezionate | Estensioni ChatGPT: punti di ingresso, modalità di visualizzazione e menzioni del compositore |
 | `global-thread-entrypoints.png` | Globale e Thread selezionati insieme per il widget Home, con File deselezionato | Estensioni ChatGPT: globali e thread selezionati per l’azione Home |
@@ -217,7 +217,7 @@ Articolo: `/help/guides/analytics-setup.md`
 
 Directory di output: `help/assets/guide-analytics/`
 
-| Nome file | Stato e contesto utile | Testo alternativo consigliato |
+| Nome file | Stato e contesto utile | Testo alternativo suggerito |
 |---|---|---|
 | `analytics-settings.png` | Impostazioni app, scheda Analytics, Abilita Analytics su, ID Datastream vuoto, Requisiti espansi, Salvataggio delle modifiche disabilitato | Impostazioni app, scheda Analytics: abilitazione di Analytics attivata, campo ID stream di dati vuoto ed elenco esteso dei requisiti |
 | `datastream-analytics-service.png` | Raccolta dati, Aggiungi servizio, Adobe Analytics abilitato con un ID suite di rapporti fittizio | Aggiungi servizio: Adobe Analytics abilitato con un ID suite di rapporti di esempio |
@@ -239,7 +239,7 @@ Articolo: `/help/guides/prepare-submission.md`
 
 Directory di output: `help/assets/guide-submission/`
 
-| Nome file | Stato e contesto utile | Testo alternativo consigliato |
+| Nome file | Stato e contesto utile | Testo alternativo suggerito |
 |---|---|---|
 | `submission-card.png` | Pagina app dopo un’implementazione di produzione, Prepara per la scheda di invio con Configura | Preparazione per l’invio: lo stato di preparazione della produzione e la configurazione |
 | `submission-setup.png` | Finestra di dialogo Prepara per l’invio, Configurazione e preparazione, dettagli dell’editore di esempio ed entrambe le icone salvate | Configurazione e preparazione - Editore e dettagli legali, icone Approvate e Salva modifiche |
