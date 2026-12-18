@@ -1,7 +1,7 @@
 ---
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2435'
+source-wordcount: '2517'
 ht-degree: 2%
 ---
 # Manifesto della schermata
@@ -24,15 +24,20 @@ Directory di output: `help/assets/guide-infrastructure/`
 | Nome file | Stato e contesto utile | Testo alternativo suggerito |
 |---|---|---|
 | `create-options.png` | Intestazione pagina di benvenuto con **Crea app LLM** e **Prova in Playground** e relative didascalie; messaggio di saluto mascherato; callout su entrambi i pulsanti | Pagina di benvenuto - Crea un’app LLM e prova in Playground |
-| `playground-app-details.png` | Finestra di dialogo **Dettagli app**: nome del dispositivo, sito Web pubblico, **Abbiamo raggiunto il tuo sito Web.**, nessun programma selezionato; callout sull&#39;URL del sito Web e verifica sito Web. Elimina in seguito | Creare l’app LLM - Dettagli dell’app Playground con un URL del sito web selezionato |
+| `playground-app-details.png` | Finestra di dialogo **Dettagli app**: nome dello staffaggio, sito Web pubblico, programma AEM e ambiente AEM selezionati (valori mascherati) e nota del manager; callout su **Chi può gestire l&#39;app?**. Elimina in seguito | Creare l’app LLM - Dettagli dell’app Playground con il programma e l’ambiente AEM |
 | `playground-home.png` | Pagina dell’app Playground dopo la configurazione: il percorso per il lancio, l’ambiente di test, le schede delle azioni generate, la distribuzione. URL dell’ambiente di test mascherato; callout su Copia URL, azioni di gestione, distribuzione | Pagina dell’app Playground: collegamento di test, azioni generate e Implementa |
 | `playground-repository-access.png` | Impostazioni > Generale: Accesso all’archivio (nomi mascherati) e all’archivio con la riga di invito delineata; nessun invito inviato | Impostazioni app - Accesso all’archivio |
 | `action-repository.png` | Programma e repository di Cloud Manager selezionati, **Archivio convalidato** (intestazione della procedura guidata ritagliata) | Configurazione dell’infrastruttura di azione: programma Cloud Manager e archivio selezionati |
-| `widget-source.png` | Origine widget con **Seleziona manualmente l&#39;archivio widget** (EDS di Cloud Manager contrassegnato come In arrivo; intestazione della procedura guidata ritagliata) | Configurazione infrastruttura widget - Origine widget |
+| `widget-source.png` | Origine widget con **archivio widget Select manualmente** (EDS Cloud Manager contrassegnato come In arrivo; intestazione della procedura guidata ritagliata) | Configurazione infrastruttura widget - Origine widget |
 | `widget-repository.png` | Archivio widget non GitHub convalidato, **sito Edge Delivery Services** nota | Configurazione infrastruttura widget - Archivio widget convalidato e relativo sito EDS collegato |
 | `settings-repositories.png` | Impostazioni > Archivio con le schede dell’archivio Cloud Manager e il sito collegato | Impostazioni app - Sezione archivio |
 
-Ultima acquisizione di `create-options.png`, `playground-app-details.png`, `playground-home.png` e
+Ultima acquisizione di `playground-app-details.png`: 2026-12-18, interfaccia utente locale (`main` a 9c1ccb1) all&#39;interno di Stage Unified
+Conchiglia, valori di staffaggio di Affrespa in una procedura guidata non salvata che è stata eliminata. Utilizzato anche da
+`/help/guides/permissions.md`. Non ancora verificato in produzione. Il controllo **Controlla sito Web** è stato rimosso
+dall’interfaccia utente (b3c3251) e non è più documentato.
+
+Ultima acquisizione di `create-options.png`, `playground-home.png` e
 `playground-repository-access.png`: 2026-11-26, interfaccia utente locale (`main` in cd2e7ba) all&#39;interno di Stage Unified
 Shell (`experience-stage.adobe.com`), app di fissaggio Frescopa Playground. Non ancora verificato in produzione.
 Non acquisito: la pagina di avanzamento della configurazione di Playground (richiede la creazione di un’app) e il repository personalizzato
@@ -153,7 +158,7 @@ rivisto.
 | `thread-entrypoint-open.png` | Dashboard principale accanto a una conversazione | Dashboard principale aperta accanto a una conversazione ChatGPT |
 | `file-entrypoint.png` | Punto di ingresso file non salvato con estensione csv | File entrypoint - Offri un visualizzatore personalizzato per i file CSV |
 | `entrypoint-icon.png` | URL icona opzionale non salvato condiviso dai punti di ingresso selezionati dell’azione | Icona Entrypoint: imposta un&#39;icona di azione condivisa opzionale |
-| `display-settings.png` | Preferenza di avvio del modello, modalità di risorsa supportate e visualizzazione iniziale secondo le impostazioni predefinite dell&#39;host | Modalità di visualizzazione predefinita: preferenze di risorse e lancio del modello |
+| `display-settings.png` | Modalità di visualizzazione delle risorse supportate (in linea, a schermo intero) e **Visualizzazione iniziale** secondo i valori predefiniti dell&#39;host; callout su entrambi. Ultima acquisizione 2026-12-18 da una finestra di dialogo **Crea nuova azione** non salvata (interfaccia utente locale `main` in 9c1ccb1, Stage Unified Shell), annullata in seguito | Modalità di visualizzazione: modalità supportate e visualizzazione iniziale per impostazione predefinita |
 | `composer-mentions.png` | Ricerca Indica un&#39;azione di solo testo con l&#39;opzione di menzione attivata | Riferimenti di ricerca - Riferimenti compositore abilitati |
 | `composer-mentions-query.png` | Dettagli dell’azione Cerca menzioni con un input di query String facoltativo | Riferimenti ricerca - Input stringa opzionale denominato query |
 | `composer-mentions-conflict.png` | Attivazione/disattivazione della menzione e dell’avvertenza per la denominazione del provider esistente | Il Compositore fa riferimento a menzioni non disponibili perché Search Mentions è già il provider |

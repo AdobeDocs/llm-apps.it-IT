@@ -1,10 +1,10 @@
 ---
 title: Creare l’app
 description: Crea un’app Adobe LLM in Ambiente playground dal tuo sito web o con i tuoi archivi aggiunti a Cloud Manager.
-source-git-commit: cb0a377f77718998dbadf839cbc8337fc81f6f75
+source-git-commit: 62aaf04d1baea91a6df4cf052a05831007a739e0
 workflow-type: tm+mt
-source-wordcount: '2451'
-ht-degree: 0%
+source-wordcount: '2546'
+ht-degree: 1%
 ---
 
 # Creare l’app {#create-first-app}
@@ -26,27 +26,26 @@ Apri [App Adobe LLM](https://experience.adobe.com/llm-apps). La pagina di benven
 | | **[!UICONTROL Prova in Playground]** | **[!UICONTROL Crea app LLM]** |
 |---|---|---|
 | Utilizzala per | Esplora l’esperienza in pochi minuti con un’app pronta per il test creata dal tuo sito web. | Crea un’app negli archivi che possiedi. |
-| Fornisci | Un nome di app, l’URL del tuo sito web, un programma AEM e un’area dati. | Due archivi aggiunti a [!DNL Cloud Manager], un nome app e un&#39;area dati. |
+| Fornisci | Un nome di app, l’URL del tuo sito web, un programma e un ambiente AEM e un’area dati. | Due archivi aggiunti a [!DNL Cloud Manager], un nome app, un ambiente AEM e un&#39;area dati. Sono inoltre necessarie [autorizzazioni in tale ambiente](/help/guides/permissions.md#own-repositories). |
 | Archivi | Adobe li crea e li ospita su [!DNL GitHub]. Puoi invitare i collaboratori a lavorare con loro. | Archivi, in data [!DNL GitHub], [!DNL GitHub Enterprise], [!DNL GitLab], [!DNL Bitbucket] o [!DNL Azure DevOps]. |
 | Azioni | Adobe analizza il sito web, genera le azioni, le esamina e distribuisce automaticamente l’app in Stage, di solito in 30-40 minuti. | Puoi avviare la generazione dell’azione dalla pagina dell’app, oppure creare autonomamente le azioni, quindi rivederle e distribuirle. |
 
 L’interfaccia utente descrive Playground come un ambiente sandbox: il sito web di produzione, le applicazioni e le configurazioni esistenti non vengono modificate. Lo spostamento di un’app Playground nei tuoi archivi non è ancora disponibile. Vedi [Sposta nei tuoi archivi](#move-to-your-own-repositories).
 
-## Creare un’app Playground {#playground}
+## Crea un’app playground {#playground}
 
 1. Nella pagina di benvenuto, seleziona **[!UICONTROL Prova in Playground]**. Puoi anche selezionare **[!UICONTROL Crea un&#39;app Playground]** dal menu accanto a **La tua app** nella pagina di un&#39;app con i tuoi archivi.
 1. Immettere il nome dell&#39;app **[!UICONTROL LLM]**. Utilizza un nome che identifichi il brand o l&#39;esperienza, ad esempio *Frescopa Coffee*.
 1. Immetti l&#39;**[!UICONTROL URL sito Web]** di un sito Web pubblico che rappresenta i prodotti, i servizi o le attività dei clienti del tuo marchio, ad esempio `https://frescopa.coffee/`. La piattaforma analizza questo sito web per generare le azioni dell’app. Utilizza un sito web che sei autorizzato ad analizzare.
-1. Selezionare **[!UICONTROL Controlla sito Web]**. La piattaforma apre il sito web nello stesso modo in cui lo apre durante la generazione, che può richiedere un minuto. Continua quando **[!UICONTROL abbiamo raggiunto il tuo sito Web.]** viene visualizzato. Se il controllo segnala che il sito web non è raggiungibile, correggi l’indirizzo e ricontrolla.
-1. In **[!UICONTROL Chi può gestire questa app?]**, seleziona un programma AEM. Gli utenti con il ruolo Sviluppatore AEM in tale programma possono creare e distribuire l’app. Il programma AEM non è stato modificato.
+1. In **[!UICONTROL Chi può gestire questa app?]**, seleziona il **[!UICONTROL programma AEM]** e il **[!UICONTROL ambiente AEM]** a cui appartiene l&#39;app. Il programma e l’ambiente AEM non vengono modificati.
 1. In **[!UICONTROL Area dati Approfondimenti applicazione]**, scegliere **[!UICONTROL Stati Uniti]** o **[!UICONTROL Europa (UE)]**.
 1. Selezionare **[!UICONTROL Crea app]**.
 
-![Crea la tua app LLM: dettagli dell&#39;app Playground con il nome dell&#39;app, l&#39;URL di un sito Web controllato, il programma AEM e l&#39;area dati; il contorno rosso indica l&#39;URL del sito Web e Controlla sito Web](/help/assets/guide-infrastructure/playground-app-details.png)
+![Creare l&#39;app LLM - Dettagli dell&#39;app Playground con il nome dell&#39;app, l&#39;URL del sito Web, un programma AEM selezionato, l&#39;ambiente AEM (nomi mascherati) e l&#39;area dati; i segni di struttura rossi Chi può gestire l&#39;app?](/help/assets/guide-infrastructure/playground-app-details.png)
 
 >[!IMPORTANT]
 >
->Una volta creata l’app, non è possibile modificare l’area dati Programma AEM e Approfondimenti applicazione. L&#39;area determina dove vengono memorizzati i dati di Application Insights dell&#39;app.
+>Una volta creata l’app, non è possibile modificare l’area dati Programma AEM, Ambiente AEM e Approfondimenti applicazione. L&#39;area determina dove vengono memorizzati i dati di Application Insights dell&#39;app.
 
 Per uscire senza creare l&#39;app, selezionare **[!UICONTROL Annulla]**, quindi **[!UICONTROL Elimina]**.
 
@@ -75,7 +74,7 @@ Al termine dell&#39;installazione, nella pagina dell&#39;app viene visualizzato 
 
 1. **Verifica l&#39;app e condividi il collegamento con i tuoi colleghi.** Seleziona **[!UICONTROL Copia URL]** per copiare il collegamento **[!UICONTROL Ambiente di test]**, l&#39;URL del server MCP di staging dell&#39;app. Utilizzalo per testare l&#39;app in [ChatGPT](/help/guides/test-in-chatgpt.md) o [Claude](/help/guides/test-in-claude.md) e condividerla con il tuo team. Seleziona **[!UICONTROL Consulta le linee guida]** per informazioni sui test.
 1. **Controlla le azioni e i widget creati per te.** Ogni scheda mostra un’azione e un’anteprima del relativo widget. Seleziona **[!UICONTROL Gestisci azioni]** per aprire le azioni, modificarle o aggiungerne di nuove. Vedi [Verifica le azioni generate](/help/guides/creating-actions.md#review-generated-actions).
-1. **Personalizza l&#39;app e implementa le modifiche.** Modificare la regola business nell&#39;archivio del gestore o nell&#39;interfaccia utente nell&#39;archivio widget, quindi selezionare **[!UICONTROL Distribuisci]**. Selezionare **[!UICONTROL Guida alla personalizzazione]** per ricevere assistenza. Vedi [Personalizzare un gestore generato](/help/guides/customize-handler.md) e [Personalizzare un widget generato](/help/guides/widgets.md).
+1. **Personalizza l&#39;app e implementa le modifiche.** Modificare la regola business nell&#39;archivio del gestore o nell&#39;interfaccia utente nell&#39;archivio widget, quindi selezionare **[!UICONTROL Distribuisci]**. Guida alla personalizzazione di Select ****. Vedi [Personalizzare un gestore generato](/help/guides/customize-handler.md) e [Personalizzare un widget generato](/help/guides/widgets.md).
 
 ### Utilizzare gli archivi Playground {#playground-repository-access}
 
@@ -83,7 +82,7 @@ Adobe ospita gli archivi dell&#39;app Playground su [!DNL GitHub]. Per lavorare 
 
 1. Immetti un nome utente **[!UICONTROL GitHub]**. I collaboratori non devono appartenere alla tua organizzazione.
 1. In **[!UICONTROL Accesso]**, selezionare **[!UICONTROL Può modificare]** o **[!UICONTROL Può visualizzare]**.
-1. Seleziona **[!UICONTROL Invita]**.
+1. **[!UICONTROL Invita]** Select.
 
 ![Impostazioni app: sezione dell&#39;archivio con nomi di repository mascherati e accesso all&#39;archivio con i controlli GitHub username, Access e Invite descritti](/help/assets/guide-infrastructure/playground-repository-access.png)
 
@@ -103,9 +102,9 @@ Nella pagina iniziale, selezionare **[!UICONTROL Crea app LLM]**. Puoi anche sel
 
 ### Prima di iniziare {#own-repositories-prerequisites}
 
-- Accedi al programma [!DNL Cloud Manager] a cui apparterrà l&#39;app.
-- Due archivi, uno per i gestori di azioni e uno per i widget. Gli archivi vuoti vanno bene, incluso un archivio che contiene solo il README il suo host Git creato.
-- Entrambi gli archivi [aggiunti a Cloud Manager](https://experienceleague.adobe.com/it/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) come archivi privati, con proprietà convalidata e stato **Pronto**. [!DNL Cloud Manager] deve essere in grado di scrivervi; un token di accesso di sola lettura non è sufficiente.
+- Autorizzazioni per la gestione delle app nell&#39;ambiente AEM a cui l&#39;app apparterrà: accesso al programma [!DNL Cloud Manager], ruolo **Sviluppatore**, diritto [!DNL App Builder] e appartenenza **Amministratori AEM** all&#39;ambiente. Consulta [Autorizzazioni per creare e gestire le app](/help/guides/permissions.md).
+- Due archivi nello stesso programma [!DNL Cloud Manager], uno per i gestori di azioni e uno per i widget. Gli archivi vuoti vanno bene, incluso un archivio che contiene solo il README il suo host Git creato.
+- Entrambi gli archivi [aggiunti a Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) come archivi privati, con proprietà convalidata e stato **Pronto**. [!DNL Cloud Manager] deve essere in grado di scrivervi; un token di accesso di sola lettura non è sufficiente.
 
 Vengono elencati solo gli archivi che ospiti personalmente. Gli archivi ospitati da Adobe in [!DNL Cloud Manager] non sono supportati.
 
@@ -147,7 +146,7 @@ I widget sono risposte visive facoltative collegate alle azioni, ad esempio sche
 
    ![Configurazione infrastruttura widget - Origine widget con selezione manuale archivio widget](/help/assets/guide-infrastructure/widget-source.png)
 
-2. In **[!UICONTROL Programma Cloud Manager]**, selezionare il programma che contiene l&#39;archivio widget. Può essere diverso dal programma dell’archivio delle azioni.
+2. Il **[!UICONTROL programma Cloud Manager]** è il programma dell&#39;archivio azioni e non può essere modificato.
 3. In **[!UICONTROL Archivio Edge Delivery Services]**, selezionare l&#39;archivio widget. Non selezionare l’archivio delle azioni.
 4. Selezionare **[!UICONTROL Convalida repository]**. La convalida inizializza un archivio vuoto con la boilerplate di AEM. Un repository esistente deve essere un progetto EDS compatibile.
 
@@ -159,7 +158,7 @@ Per un repository in [!DNL GitLab], [!DNL Bitbucket], [!DNL Azure DevOps] o [!DN
 
 ![Configurazione infrastruttura widget - Archivio widget convalidato e sito Edge Delivery Services in cui Cloud Manager lo sincronizza](/help/assets/guide-infrastructure/widget-repository.png)
 
-[!DNL Cloud Manager] sincronizza il codice dell&#39;archivio in tale sito, quindi non è necessario AEM Code Sync. Seleziona **[!UICONTROL Passaggio successivo]**.
+[!DNL Cloud Manager] sincronizza il codice dell&#39;archivio in tale sito, quindi non è necessario AEM Code Sync. Select **[!UICONTROL Passaggio successivo]**.
 
 Se viene segnalato che nessun sito è collegato, collegare l&#39;archivio a un sito EDS in [!DNL Cloud Manager] con **Porta il tuo Git**, quindi eseguire di nuovo la convalida. Vedi [Porta il tuo Git](https://www.aem.live/developer/byo-git).
 
@@ -169,7 +168,7 @@ Un archivio [!DNL GitHub] utilizza AEM Code Sync per pubblicare il proprio codic
 
 ##### Configurare l’accesso al sito AEM {#aem-site-access}
 
-**Nuova installazione:** Seleziona **[!UICONTROL Installa AEM Code Sync]** e concedi l&#39;accesso all&#39;archivio widget. Completare la procedura guidata di configurazione nella pagina di conferma dell&#39;installazione per aggiungere se stessi come amministratore del sito.
+**Nuova installazione:** Select **[!UICONTROL Installa AEM Code Sync]** e concedi l&#39;accesso all&#39;archivio widget. Completare la procedura guidata di configurazione nella pagina di conferma dell&#39;installazione per aggiungere se stessi come amministratore del sito.
 
 **Sito EDS esistente:** Mantenere l&#39;installazione di AEM Code Sync e confermare che copre l&#39;archivio widget selezionato. Chiedere a un amministratore del sito esistente di aprire Amministratore utenti di AEM all&#39;indirizzo `https://tools.aem.live/tools/user-admin/index.html/?org=<org>&site=<site>` e aggiungere l&#39;account Adobe con il ruolo `admin`. Non è necessario reinstallare Sincronizzazione codice.
 
@@ -207,15 +206,18 @@ Se la convalida non riesce, segui il messaggio per controllare [l&#39;accesso al
 L&#39;ultimo passaggio della procedura guidata è **[!UICONTROL Dettagli app]**.
 
 1. Immettere il nome dell&#39;app **[!UICONTROL LLM]**. Utilizza un nome che identifichi il brand o l&#39;esperienza, ad esempio *Frescopa Coffee*.
-2. In **[!UICONTROL Chi può gestire questa app?]**, la procedura guidata mostra il programma dell&#39;archivio azioni. Non può essere modificato qui.
-3. In **[!UICONTROL Area dati Approfondimenti applicazione]**, scegliere **[!UICONTROL Stati Uniti]** o **[!UICONTROL Europa (UE)]**.
-4. Selezionare **[!UICONTROL Crea app]**.
+2. In **[!UICONTROL Chi può gestire questa app?]**, il **[!UICONTROL programma AEM]** è il programma del tuo archivio azioni. Non può essere modificato qui.
+3. In **[!UICONTROL Ambiente AEM]**, seleziona l&#39;ambiente a cui appartiene l&#39;app. L&#39;app eredita le relative autorizzazioni da questo ambiente: gli utenti possono gestire l&#39;app se sono elencati in **[!UICONTROL Utenti]** nel profilo **Amministratori AEM** per l&#39;ambiente di creazione o pubblicazione, nonché avere il ruolo **Sviluppatore** e l&#39;accesso [!DNL App Builder] nell&#39;organizzazione. Vengono elencati solo gli ambienti in cui questi requisiti sono soddisfatti. Consulta [Autorizzazioni per creare e gestire le app](/help/guides/permissions.md).
+4. In **[!UICONTROL Area dati Approfondimenti applicazione]**, scegliere **[!UICONTROL Stati Uniti]** o **[!UICONTROL Europa (UE)]**.
+5. Selezionare **[!UICONTROL Crea app]**.
 
 >[!IMPORTANT]
 >
->Una volta creata l’app, non è possibile modificare l’area dati Programma AEM e Approfondimenti applicazione. L&#39;area determina dove vengono memorizzati i dati di Application Insights dell&#39;app.
+>Una volta creata l’app, non è possibile modificare l’area dati Programma AEM, Ambiente AEM e Approfondimenti applicazione. L&#39;area determina dove vengono memorizzati i dati di Application Insights dell&#39;app.
 
-Se non è disponibile alcun programma AEM, chiedi all’amministratore di accedervi. Se il caricamento dei programmi non riesce, selezionare **[!UICONTROL Riprova a caricare i programmi]**.
+Il collegamento dell’app non modifica nulla nel programma o nell’ambiente AEM.
+
+Se non è disponibile alcun programma AEM, chiedi all’amministratore di accedervi. Se il caricamento dei programmi non riesce, selezionare **[!UICONTROL Riprova a caricare i programmi]**. Se nessun ambiente è idoneo, richiedere agli amministratori l&#39;accesso mancante descritto in [Autorizzazioni per la creazione e la gestione delle app](/help/guides/permissions.md#own-repositories).
 
 La procedura guidata apre la pagina dell’app dopo la creazione. La creazione dell&#39;app **not** avvia la generazione di azioni; la avvia dalla pagina dell&#39;app.
 

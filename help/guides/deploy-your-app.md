@@ -1,9 +1,9 @@
 ---
 title: Distribuire l’app
 description: Scopri come distribuire l’app Adobe LLM nell’ambiente di staging e produzione utilizzando l’interfaccia utente delle app LLM.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '458'
+source-wordcount: '486'
 ht-degree: 0%
 ---
 
@@ -17,11 +17,13 @@ Dopo aver esaminato le azioni generate o inviato il codice del gestore personali
 
 **In questa guida:** scopri come distribuire l&#39;app nell&#39;ambiente di staging, controllare il risultato della distribuzione e copiare l&#39;URL del server MCP per i test. Distribuisci in produzione dopo il completamento del test.
 
+Per distribuire un&#39;app con i tuoi archivi, devi disporre dell&#39;autorizzazione [per modificare l&#39;app](/help/guides/permissions.md#own-repositories). Se nell&#39;app è visualizzato **[!UICONTROL Sola lettura]**, **[!UICONTROL Distribuisci]** non è disponibile. Vedere [App di sola lettura](/help/guides/permissions.md#read-only).
+
 ## Avviare l’implementazione
 
 Aprire la pagina Dettagli app e selezionare **[!UICONTROL Distribuisci]**.
 
-Selezionare l&#39;ambiente di destinazione, quindi selezionare **[!UICONTROL Distribuisci]**.
+Select l&#39;ambiente di destinazione, quindi selezionare **[!UICONTROL Distribuisci]**.
 
 Se i gestori utilizzano [variabili app](/help/guides/app-variables.md), configurale per l&#39;ambiente di destinazione prima della distribuzione. Le variabili aggiunte, aggiornate o eliminate hanno effetto su questa distribuzione; Stage e Production hanno valori indipendenti.
 
@@ -40,13 +42,13 @@ La distribuzione prevede quattro passaggi:
 
 ## Dopo una distribuzione corretta
 
-Al termine di tutti i passaggi, nella finestra di dialogo viene visualizzato **Distribuzione completata**.
+Al termine di tutti i passaggi, nella finestra di dialogo viene visualizzato **[!UICONTROL Distribuzione completata]**.
 
-Per chiudere la finestra di dialogo, selezionare **Chiudi**. Nella pagina Dettagli app, scorri fino a **[!UICONTROL Verifica l&#39;app]**:
+Per chiudere la finestra di dialogo, selezionare **[!UICONTROL Chiudi]**. Nella pagina Dettagli app, scorri fino a **[!UICONTROL Verifica l&#39;app]**:
 
 ![Dettagli app — copia l&#39;URL del server MCP](/help/assets/guide-onboarding-agent/app-mcp-url.png)
 
-Ogni ambiente distribuito mostra un URL del server MCP. Selezionare **[!UICONTROL Copia URL]** e utilizzarlo per creare un plug-in o un connettore nella piattaforma LLM di destinazione.
+Ogni ambiente distribuito mostra un URL del server MCP. Select **[!UICONTROL Copia l&#39;URL]** e utilizzalo per creare un plug-in o un connettore nella piattaforma LLM di destinazione.
 
 La sezione **Cronologia distribuzione** mostra le ultime 10 distribuzioni:
 

@@ -2,9 +2,9 @@
 title: Portate con voi il vostro progetto Edge Delivery Services
 description: Collega un progetto esistente di Adobe Edge Delivery Services a un’azione di Adobe LLM Apps.
 hidefromtoc: true
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '901'
+source-wordcount: '926'
 ht-degree: 1%
 ---
 
@@ -28,6 +28,7 @@ Hai bisogno di:
 - Autorizzazione per aggiungere dipendenze e creare blocchi in tale archivio.
 - Autorizzazione per configurare le intestazioni di risposta per il sito EDS.
 - Azione in [!DNL LLM Apps] con un gestore che restituisce `structuredContent`.
+- Per un&#39;app con archivi personalizzati, [autorizzazione a modificare l&#39;app](/help/guides/permissions.md#own-repositories). Se nell&#39;app è visualizzato **[!UICONTROL Sola lettura]**, vedere [App di sola lettura](/help/guides/permissions.md#read-only).
 
 Quando si collega un repository esistente, la piattaforma controlla `scripts/aem.js`, `blocks/`, `styles/styles.css` e `head.html`. L&#39;incorporamento importa anche `scripts/scripts.js` e chiama la funzione `decorateMain` esportata per preparare i blocchi. Mantenere intatto il contratto di blocco EDS. I soli file richiesti non confermano che il rendering di un progetto fortemente personalizzato sia corretto.
 
@@ -148,7 +149,7 @@ Per informazioni dettagliate sulla configurazione EDS, vedere [Servizio di confi
 
 ## Configurare l’azione
 
-In [!DNL LLM Apps], aprire l&#39;azione e selezionare **[!UICONTROL Dettagli widget LLM]**. In **[!UICONTROL Informazioni widget]**, impostare **[!UICONTROL Tipo widget]** su **[!UICONTROL EDS]**, quindi espandere **[!UICONTROL URL modello]**.
+In [!DNL LLM Apps], aprire l&#39;azione e selezionare **[!UICONTROL Dettagli widget LLM]**. In **[!UICONTROL Informazioni widget]**, impostare **[!UICONTROL Tipo widget]** su **[!UICONTROL Blocco Edge Delivery Services]**, quindi espandere **[!UICONTROL URL modello]**.
 
 Inserisci:
 

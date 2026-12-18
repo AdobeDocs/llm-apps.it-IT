@@ -1,10 +1,10 @@
 ---
 title: Panoramica delle app Adobe LLM
 description: Scopri cos’è un’app Adobe LLM, come funziona e come iniziare a creare la tua app.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '631'
-ht-degree: 0%
+source-wordcount: '676'
+ht-degree: 1%
 ---
 
 # App Adobe LLM: panoramica {#adobe-llm-apps-an-overview}
@@ -13,7 +13,9 @@ ht-degree: 0%
 
 [!DNL Adobe LLM Apps] consente al tuo marchio di offrire azioni utili, come l&#39;individuazione dei prodotti, i controlli di disponibilità o le prenotazioni dei servizi, all&#39;interno degli assistenti AI supportati come [!DNL ChatGPT] e [!DNL Claude].
 
->[!VIDEO](https://video.tv.adobe.com/v/3504881/?captions=ita&learn=on&enablevpops)
+**In questa guida:** Scopri cosa fa [!DNL LLM Apps], i concetti chiave di un&#39;app e come iniziare a creare la tua prima app.
+
+>[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
 
 Puoi aprire [!DNL LLM Apps] da [[!DNL AEM Experience Hub]](https://experience.adobe.com/experiencemanager/) o passare direttamente a [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps).
 
@@ -73,9 +75,11 @@ Per informazioni tecniche su cosa generare e come funzionano i componenti insiem
 
 Crea la tua app in tre passaggi:
 
-1. [Crea la tua app](/help/guides/create-app.md). Seleziona **[!UICONTROL Prova in Playground]** per creare un&#39;app pronta per la prova dal sito Web oppure **[!UICONTROL Crea un&#39;app LLM]** per utilizzare i tuoi archivi aggiunti a [!DNL Cloud Manager].
+1. [Crea la tua app](/help/guides/create-app.md). Select **[!UICONTROL Prova in Playground]** per ottenere un&#39;app pronta per la prova creata dal tuo sito Web oppure **[!UICONTROL Crea un&#39;app LLM]** per utilizzare i tuoi archivi aggiunti a [!DNL Cloud Manager].
 2. [Crea le tue azioni](/help/guides/creating-actions.md). Un’app Playground genera, rivede e distribuisce automaticamente le proprie azioni in Stage. Per un’app con i tuoi archivi, chiedi alla piattaforma di analizzare il tuo sito web e generare azioni, oppure creale tu stesso.
 3. [Distribuisci e verifica l&#39;app](/help/guides/deploy-your-app.md). Rivedi il lavoro generato, distribuiscilo nell’ambiente di staging e testa in una piattaforma LLM supportata.
+
+Per creare o modificare un&#39;app con i tuoi archivi, devi disporre di autorizzazioni specifiche per [!DNL Cloud Manager], Admin Console e AEM; vedi [Autorizzazioni per creare e gestire le app](/help/guides/permissions.md).
 
 La generazione automatica offre un punto di partenza con un comportamento di esempio. Prima di rendere l&#39;app disponibile ai clienti, [connetti i gestori ai sistemi](/help/guides/customize-handler.md) e [personalizza i widget](/help/guides/widgets.md).
 

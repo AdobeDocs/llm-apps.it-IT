@@ -1,9 +1,9 @@
 ---
 title: Prepara l’app per l’invio di ChatGPT
 description: Utilizza le app Adobe LLM per preparare il pacchetto di invio, il rapporto di preparazione e le registrazioni di test per l’app, quindi invia l’app nel portale OpenAI.
-source-git-commit: faa25ef012ea10a592fcc79460aa5ca7ad537cf8
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1453'
+source-wordcount: '1488'
 ht-degree: 0%
 ---
 
@@ -23,6 +23,7 @@ Per elencare l&#39;app nella directory del plug-in [!DNL ChatGPT], carica un pac
 
 ## Prima di iniziare
 
+- Assicurati di poter apportare modifiche all’app. Il salvataggio dei dettagli dell’invio e la preparazione di un pacchetto comportano la modifica dell’app. Impossibile preparare un’app di sola lettura. Consulta [Autorizzazioni per creare e gestire le app](/help/guides/permissions.md#own-repositories).
 - [Distribuisci l&#39;app](/help/guides/deploy-your-app.md) in **Produzione**. [!DNL LLM Apps] invia le richieste di test alla versione di produzione dell&#39;app.
 - Assicurati che le azioni da pubblicare siano riviste e abilitate.
 - Assicurati che il nome dell’editore sia pronto e che gli URL della pagina di supporto, dell’informativa sulla privacy e dei termini del servizio siano pronti.
@@ -35,7 +36,7 @@ Dopo aver distribuito l&#39;app in produzione per la prima volta, la pagina dell
 
 ![Preparazione per l&#39;invio - stato e configurazione della preparazione della produzione](/help/assets/guide-submission/submission-card.png)
 
-Selezionare **[!UICONTROL Configurazione]**. Successivamente, il pulsante sulla scheda cambia per mostrare il passaggio successivo, ad esempio **[!UICONTROL Visualizza avanzamento]** o **[!UICONTROL Visualizza risultati]**.
+**[!UICONTROL Configurazione]** di Select. Successivamente, il pulsante sulla scheda cambia per mostrare il passaggio successivo, ad esempio **[!UICONTROL Visualizza avanzamento]** o **[!UICONTROL Visualizza risultati]**.
 
 Viene visualizzata la finestra di dialogo **[!UICONTROL Preparazione per l&#39;invio]**. Sono disponibili tre sezioni: **[!UICONTROL Configurazione e preparazione]**, **[!UICONTROL Risultati]** e **[!UICONTROL Cronologia esecuzioni]**.
 
@@ -55,7 +56,7 @@ In **[!UICONTROL Configurazione e preparazione]**:
 
    [!DNL LLM Apps] non richiede mai un segreto client.
 4. Facoltativamente, apri **[!UICONTROL Ulteriori dettagli sull&#39;invio]** e immetti il testo dell&#39;inserzione, il nome e la versione del pacchetto, i dettagli dell&#39;acquisto, l&#39;URL della demo in hosting, i paesi supportati e le note sulla versione. Se si lascia vuoto un campo, [!DNL LLM Apps] crea il testo dove è possibile. Tutto ciò che non può essere bozza viene visualizzato più tardi in **[!UICONTROL Prima dell&#39;invio]**.
-5. Seleziona **[!UICONTROL Salva modifiche]**.
+5. Select **[!UICONTROL Salva modifiche]**.
 
 ![Configurazione e preparazione - Dettagli relativi a Editore e questioni legali, icone Approvate e Salvataggio delle modifiche](/help/assets/guide-submission/submission-setup.png)
 
@@ -70,8 +71,8 @@ La preparazione utilizza solo i dettagli e le icone salvati.
 In **[!UICONTROL Prepara il pacchetto]**, controlla **[!UICONTROL Preparazione]**. **[!UICONTROL Pronto per la preparazione]** significa che i dettagli salvati soddisfano i requisiti. In caso contrario, nella sezione vengono elencati gli elementi mancanti, ad esempio i dettagli richiesti o una distribuzione di produzione riuscita.
 
 1. Leggi **[!UICONTROL Cosa succede durante la preparazione]**. [!DNL LLM Apps] crea il pacchetto e invia le richieste di test all&#39;app distribuita. L’operazione può richiedere alcuni minuti e le richieste di test possono essere visualizzate nell’analisi dell’app.
-2. Seleziona **[!UICONTROL L&#39;app distribuita verrà chiamata per preparare le prove di revisione.]** casella di controllo.
-3. Selezionare **[!UICONTROL Prepara pacchetto]**.
+2. Select **[!UICONTROL L&#39;app distribuita verrà chiamata per preparare le prove di revisione.]** casella di controllo.
+3. **[!UICONTROL Prepara pacchetto]** di Select.
 
 ![Prepara il pacchetto - Pronto per la preparazione, la casella di controllo di conferma e Prepara il pacchetto](/help/assets/guide-submission/submission-prepare.png)
 
@@ -99,7 +100,7 @@ Le registrazioni provengono dall&#39;ambiente di test [!DNL LLM Apps]. Non signi
 
 ![Prima dell&#39;invio - Dettagli rimanenti, Dettagli aggiornamento e controlli del pacchetto](/help/assets/guide-submission/submission-before-submit.png)
 
-Se modifichi l&#39;app o i dettagli dopo la preparazione, **[!UICONTROL Risultati]** mostra **[!UICONTROL App o input modificati dopo questa esecuzione]**. Seleziona **[!UICONTROL Prepara di nuovo]** per creare un nuovo pacchetto dall&#39;app corrente e dai dettagli. **[!UICONTROL Cronologia esecuzioni]** elenca i preparativi precedenti. L’apertura di un elemento non modifica i dettagli salvati.
+Se modifichi l&#39;app o i dettagli dopo la preparazione, **[!UICONTROL Risultati]** mostra **[!UICONTROL App o input modificati dopo questa esecuzione]**. Select **[!UICONTROL Prepara di nuovo]** per creare un nuovo pacchetto dall&#39;app e dai dettagli correnti. **[!UICONTROL Cronologia esecuzioni]** elenca i preparativi precedenti. L’apertura di un elemento non modifica i dettagli salvati.
 
 ## Invia nel portale OpenAI
 

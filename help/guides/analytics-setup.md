@@ -1,10 +1,10 @@
 ---
 title: Configurare Adobe Analytics e Customer Journey Analytics
 description: Inoltra gli eventi delle app Adobe LLM alla tua suite di rapporti Adobe Analytics e alla visualizzazione dati di Customer Journey Analytics attraverso un flusso di dati Adobe Experience Platform.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2976'
-ht-degree: 2%
+source-wordcount: '3006'
+ht-degree: 3%
 ---
 
 # Configurare Adobe Analytics e Customer Journey Analytics {#analytics-setup}
@@ -44,7 +44,8 @@ Crea lo spazio dei nomi, lo schema, il set di dati e lo stream di dati nella ste
 Hai bisogno di:
 
 - **Runtime e SDK supportati** L&#39;archivio del gestore deve utilizzare `@adobe/llm-apps-runtime` 1.2.0 o versione successiva. Per i widget EDS, utilizza le app LLM SDK 0.1.13 o versioni successive. Per aggiornare un&#39;app meno recente all&#39;ultimo runtime e a SDK prima di abilitare Analytics, segui [Aggiornare un&#39;app esistente](/help/guides/upgrade-existing-app.md). Le app che soddisfano questi requisiti non necessitano di un aggiornamento.
-- **I gruppi di campi agenti.** L&#39;organizzazione deve essere abilitata per i gruppi di campi Informazioni agente ed Evento di conversazione. Se questi gruppi di campi non vengono visualizzati quando aggiungi gruppi di campi a uno schema, contatta il team del tuo account di Adobe. Consulta [Implementare Informazioni Sulla Conversazione](https://experienceleague.adobe.com/it/docs/analytics-platform/using/conversation-insights/implement#schema-and-datasets). Le chiamate di azione sono registrate nel campo `agenticExperience.tools` di Informazioni sull&#39;agente, che si trova in Beta in [!DNL Experience Platform].
+- **I gruppi di campi agenti.** L&#39;organizzazione deve essere abilitata per i gruppi di campi Informazioni agente ed Evento di conversazione. Se questi gruppi di campi non vengono visualizzati quando aggiungi gruppi di campi a uno schema, contatta il team del tuo account di Adobe. Consulta [Implementare Informazioni Sulla Conversazione](https://experienceleague.adobe.com/en/docs/analytics-platform/using/conversation-insights/implement#schema-and-datasets). Le chiamate di azione sono registrate nel campo `agenticExperience.tools` di Informazioni sull&#39;agente, che si trova in Beta in [!DNL Experience Platform].
+- **Autorizzazione a modificare l&#39;app.** Per un’app con archivi personalizzati, salvare le impostazioni di Analytics e distribuire modifica l’app. Consulta [Autorizzazioni per creare e gestire le app](/help/guides/permissions.md#own-repositories).
 - **[!DNL Experience Platform]autorizzazioni** per creare spazi dei nomi delle identità, schemi, set di dati e flussi di dati nella sandbox.
 - **Per [!DNL Adobe Analytics]:** autorizzazione a gestire suite di rapporti e regole di elaborazione. Per impostazione predefinita, gli amministratori di prodotto hanno entrambi.
 - **Per [!DNL Customer Journey Analytics]:** accesso amministratore prodotto per creare connessioni e visualizzazioni dati.
@@ -58,7 +59,7 @@ Dopo aver abilitato Analytics e distribuito, l’app invia due tipi di eventi:
 | Chiamata azione | `mcp.tool_call` | La piattaforma LLM chiama una delle azioni dell’app, incluse le chiamate che hanno esito negativo o che restituiscono una richiesta di accesso. | L’identificatore del codice dell’azione e se la chiamata non è riuscita. L’intento dell’utente, quando l’azione lo raccoglie e la piattaforma ne fornisce uno. Quando la piattaforma li fornisce: il nome della piattaforma, l’ID della conversazione, l’ID utente, la lingua e l’organizzazione della piattaforma e la posizione approssimativa dell’utente. |
 | Interazione widget | `web.webinteraction.linkClicks` | Qualcuno seleziona un collegamento o un pulsante in un widget Edge Delivery Services. | Etichetta del collegamento o del pulsante, fino a 100 caratteri. Se fornito dalla chiamata dell’azione, il relativo ID di conversazione e l’ID di turno. Adobe Web SDK aggiunge inoltre l&#39;URL del frame del widget, le dimensioni dello schermo e della finestra del browser, l&#39;ora locale e il fuso orario e la relativa versione. |
 
-In [!DNL Adobe Analytics], ogni chiamata di azione conta come una visualizzazione di pagina di una pagina denominata `mcp:<code identifier>` e ogni interazione del widget conta come un clic di collegamento. Vedi [Tipi di evento Edge Network in Adobe Analytics](https://experienceleague.adobe.com/it/docs/analytics/implementation/aep-edge/hit-types).
+In [!DNL Adobe Analytics], ogni chiamata di azione conta come una visualizzazione di pagina di una pagina denominata `mcp:<code identifier>` e ogni interazione del widget conta come un clic di collegamento. Vedi [Tipi di evento Edge Network in Adobe Analytics](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/hit-types).
 
 Ogni chiamata di azione e ogni interazione del widget è un hit [!DNL Adobe Analytics] e un evento nel set di dati [!DNL Experience Platform]. In un’app a traffico elevato, controlla che il contratto copra questo volume prima di abilitare Analytics.
 
@@ -104,7 +105,7 @@ Le chiamate di azione identificano le persone nello spazio dei nomi `MCPHOSTUSER
 | Simbolo di identità | `MCPHOSTUSER`, esattamente come mostrato |
 | Tipo di identità | **[!UICONTROL ID multi-dispositivo individuale]** |
 
-Per la procedura, vedere [Creare spazi dei nomi personalizzati](https://experienceleague.adobe.com/it/docs/experience-platform/identity/features/namespaces#create-namespaces).
+Per la procedura, vedere [Creare spazi dei nomi personalizzati](https://experienceleague.adobe.com/en/docs/experience-platform/identity/features/namespaces#create-namespaces).
 
 ## Passaggio 2: creare lo schema {#schema}
 
@@ -125,7 +126,7 @@ Lo stream di dati e il set di dati utilizzano entrambi questo schema. Crea uno s
 
 Non è necessario il gruppo di campi Adobe Analytics ExperienceEvent. L&#39;intento dell&#39;utente raggiunge [!DNL Adobe Analytics] tramite una regola di elaborazione. Vedere [Passaggio 4](#report-suite).
 
-Per la procedura, vedere [Creare un nuovo schema](https://experienceleague.adobe.com/it/docs/experience-platform/xdm/ui/resources/schemas#create) e [Aggiungere gruppi di campi](https://experienceleague.adobe.com/it/docs/experience-platform/xdm/ui/resources/schemas#add-field-groups).
+Per la procedura, vedere [Creare un nuovo schema](https://experienceleague.adobe.com/en/docs/experience-platform/xdm/ui/resources/schemas#create) e [Aggiungere gruppi di campi](https://experienceleague.adobe.com/en/docs/experience-platform/xdm/ui/resources/schemas#add-field-groups).
 
 ## Passaggio 3: creare il set di dati {#dataset}
 
@@ -139,7 +140,7 @@ Il set di dati memorizza gli eventi dell&#39;app in [!DNL Experience Platform]. 
 | Schema | Lo schema dal [passaggio 2](#schema) |
 | Nome | Qualsiasi nome, ad esempio `AEM LLM Apps` |
 
-Per la procedura, vedere [Creare un set di dati](https://experienceleague.adobe.com/it/docs/experience-platform/catalog/datasets/user-guide#create).
+Per la procedura, vedere [Creare un set di dati](https://experienceleague.adobe.com/en/docs/experience-platform/catalog/datasets/user-guide#create).
 
 ## Passaggio 4: preparare la suite di rapporti {#report-suite}
 
@@ -151,7 +152,7 @@ Per la procedura, vedere [Creare un set di dati](https://experienceleague.adobe.
 
 Crea una suite di rapporti o scegliine una esistente. Prendere nota dell&#39;ID suite di rapporti completo, incluso il prefisso aggiunto da [!DNL Adobe Analytics]. È necessario l&#39;ID in [Passaggio 5](#datastream).
 
-Per informazioni sulla procedura, vedere [Creare una suite di rapporti](https://experienceleague.adobe.com/it/docs/analytics/admin/admin-tools/manage-report-suites/c-new-report-suite/t-create-a-report-suite).
+Per informazioni sulla procedura, vedere [Creare una suite di rapporti](https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/c-new-report-suite/t-create-a-report-suite).
 
 ### Abilita eVar intento utente {#user-intent-evar}
 
@@ -168,11 +169,11 @@ Nelle variabili di conversione della suite di rapporti, abilita un’eVar con le
 
 Se la suite di rapporti utilizza già eVar3, scegli un altro eVar non utilizzato e utilizza tale eVar nella regola di elaborazione.
 
-Per la procedura, vedere [Aggiungere o modificare le variabili di conversione](https://experienceleague.adobe.com/it/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/conversion-var-admin#add-or-edit-conversion-variables).
+Per la procedura, vedere [Aggiungere o modificare le variabili di conversione](https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/conversion-var-admin#add-or-edit-conversion-variables).
 
 ### Creare la regola di elaborazione {#processing-rule}
 
-[!DNL Adobe Analytics] riceve l&#39;intento dell&#39;utente come variabile di dati di contesto, non come eVar. Per informazioni sul motivo, vedere [Mappatura implicita](https://experienceleague.adobe.com/it/docs/analytics/implementation/aep-edge/xdm-var-mapping#implicit-mapping). Crea una regola di elaborazione che copia l’intento dell’utente in eVar:
+[!DNL Adobe Analytics] riceve l&#39;intento dell&#39;utente come variabile di dati di contesto, non come eVar. Per informazioni sul motivo, vedere [Mappatura implicita](https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/xdm-var-mapping#implicit-mapping). Crea una regola di elaborazione che copia l’intento dell’utente in eVar:
 
 - **Condizione:** la variabile di dati di contesto `a.x.conversation.prompt.raw.0.purpose` è uguale a `intents`.
 - **Azione:** sovrascrive il valore di **Intento utente (eVar3)** con la variabile di dati di contesto `a.x.conversation.prompt.raw.0.text`.
@@ -181,7 +182,7 @@ Senza questa regola, la dimensione **Intento utente** rimane vuota. La regola si
 
 Anche altri campi, ad esempio se la chiamata non è riuscita o il nome della piattaforma, arrivano come variabili di dati di contesto. Per creare rapporti su di esse in [!DNL Adobe Analytics], creare altre regole di elaborazione nello stesso modo.
 
-Per la procedura, vedere [Panoramica delle regole di elaborazione](https://experienceleague.adobe.com/it/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/report-suite-general/processing-rules/pr-overview) e [Casi di utilizzo delle regole di elaborazione](https://experienceleague.adobe.com/it/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/report-suite-general/processing-rules/pr-use-cases).
+Per la procedura, vedere [Panoramica delle regole di elaborazione](https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/report-suite-general/processing-rules/pr-overview) e [Casi di utilizzo delle regole di elaborazione](https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/report-suite-general/processing-rules/pr-use-cases).
 
 ## Passaggio 5: creare lo stream di dati {#datastream}
 
@@ -200,7 +201,7 @@ Crea un flusso di dati con le seguenti impostazioni:
 
 Crea lo stream di dati nella stessa sandbox dello schema. Non è possibile modificare la sandbox di un flusso di dati dopo averlo creato.
 
-Per la procedura, vedere [Creare un flusso di dati](https://experienceleague.adobe.com/it/docs/experience-platform/datastreams/configure#create).
+Per la procedura, vedere [Creare un flusso di dati](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure#create).
 
 ### Aggiungere i servizi {#add-services}
 
@@ -215,7 +216,7 @@ Aggiungi un servizio per ogni destinazione:
 
 ![Servizio Adobe Experience Platform - il set di dati evento selezionato e le altre opzioni cancellate](/help/assets/guide-analytics/datastream-platform-service.png)
 
-Per la procedura, vedere [Aggiungere servizi a un flusso di dati](https://experienceleague.adobe.com/it/docs/experience-platform/datastreams/configure#add-services), [Impostazioni Adobe Analytics](https://experienceleague.adobe.com/it/docs/experience-platform/datastreams/configure#analytics) e [Impostazioni Adobe Experience Platform](https://experienceleague.adobe.com/it/docs/experience-platform/datastreams/configure#aep).
+Per la procedura, vedere [Aggiungere servizi a un flusso di dati](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure#add-services), [Impostazioni Adobe Analytics](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure#analytics) e [Impostazioni Adobe Experience Platform](https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure#aep).
 
 Quindi copia il **[!UICONTROL ID Datastream]** dai dettagli dello stream di dati. Ne hai bisogno in [Passaggio 6](#enable-analytics).
 
@@ -227,17 +228,17 @@ Quindi copia il **[!UICONTROL ID Datastream]** dai dettagli dello stream di dati
 
 >[!IMPORTANT]
 >
->Dopo il salvataggio, lo stream di dati è di sola lettura in Impostazioni app. Contatta il team delle app LLM per modificarlo o per disattivare Analytics. Controlla l’ID dello stream di dati prima di salvare. Puoi comunque modificare la suite di rapporti e il set di dati nel flusso di dati stesso.
+>Dopo il salvataggio, lo stream di dati è di sola lettura nelle impostazioni dell’app. Contatta il team delle app LLM per modificarlo o per disattivare Analytics. Controlla l’ID dello stream di dati prima di salvare. Puoi comunque modificare la suite di rapporti e il set di dati nel flusso di dati stesso.
 
 1. Apri l&#39;app e seleziona **[!UICONTROL Impostazioni]** nel menu di navigazione a sinistra.
-2. Selezionare la scheda **[!UICONTROL Analytics]**.
+2. Select la scheda **[!UICONTROL Analytics]**.
 3. Attiva **[!UICONTROL Abilita Analytics]**.
 4. In **[!UICONTROL ID Datastream]**, incolla l&#39;ID da [Passaggio 5](#datastream).
 5. In **[!UICONTROL Requisiti]**, seleziona **[!UICONTROL Visualizza dettagli]** e verifica che l&#39;app soddisfi tutti i requisiti.
 
    ![Impostazioni app, scheda Analytics - Abilita Analytics attivato, un campo ID Datastream vuoto e l&#39;elenco dei requisiti espanso](/help/assets/guide-analytics/analytics-settings.png)
 
-6. Seleziona **[!UICONTROL Salva modifiche]**.
+6. Select **[!UICONTROL Salva modifiche]**.
 7. [Distribuisci l&#39;app](/help/guides/deploy-your-app.md) in Stage. L’impostazione ha effetto sulla prossima distribuzione di ogni ambiente.
 
 >[!NOTE]
@@ -271,7 +272,7 @@ Crea una connessione e aggiungi il set di dati da [Passaggio 3](#dataset) con le
 
 Con questo ID persona, [!DNL Customer Journey Analytics] utilizza l&#39;identità primaria di ogni evento come persona e ignora gli eventi che non hanno un&#39;identità primaria. Vedi [Come gli eventi identificano le persone](#identities).
 
-Per la procedura, vedere [Creare una connessione](https://experienceleague.adobe.com/it/docs/analytics-platform/using/cja-connections/create-connection#create-connection), [Impostazioni set di dati evento](https://experienceleague.adobe.com/it/docs/analytics-platform/using/cja-connections/create-connection#event-dataset-settings) e [Utilizzare Identity Map come ID persona](https://experienceleague.adobe.com/it/docs/analytics-platform/using/cja-connections/create-connection#id-map).
+Per la procedura, vedere [Creare una connessione](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/create-connection#create-connection), [Impostazioni set di dati evento](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/create-connection#event-dataset-settings) e [Utilizzare Identity Map come ID persona](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/create-connection#id-map).
 
 ### Creare la visualizzazione dati {#data-view}
 
@@ -297,7 +298,7 @@ Aggiungi questi campi schema come componenti:
 
 Aggiungi campi di testo, ad esempio intento dell’utente, come dimensioni. Un campo di testo aggiunto come metrica può essere conteggiato solo e la suddivisione per i relativi valori mostra **Non valido**.
 
-Per la procedura, vedere [Configurare una visualizzazione dati](https://experienceleague.adobe.com/it/docs/analytics-platform/using/cja-dataviews/create-dataview#configure) e [Componenti](https://experienceleague.adobe.com/it/docs/analytics-platform/using/cja-dataviews/create-dataview#components).
+Per la procedura, vedere [Configurare una visualizzazione dati](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/create-dataview#configure) e [Componenti](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/create-dataview#components).
 
 ## Passaggio 8: verificare i dati e distribuirli in produzione {#verify}
 
@@ -313,7 +314,7 @@ Chiama un&#39;azione nell&#39;app Stage da una piattaforma LLM supportata e sele
 
 Ogni servizio elabora i dati con un certo ritardo, pertanto i nuovi eventi non vengono visualizzati immediatamente.
 
-Per generare i report, vedere [Creare progetti in Adobe Analytics](https://experienceleague.adobe.com/it/docs/analytics/analyze/analysis-workspace/build-workspace-project/create-projects), [Panoramica tabelle a forma libera](https://experienceleague.adobe.com/it/docs/analytics/analyze/analysis-workspace/visualizations/freeform-table/freeform-table) e [Creare progetti in Customer Journey Analytics](https://experienceleague.adobe.com/it/docs/analytics-platform/using/cja-workspace/build-workspace-project/create-projects).
+Per generare i report, vedere [Creare progetti in Adobe Analytics](https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/build-workspace-project/create-projects), [Panoramica tabelle a forma libera](https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/visualizations/freeform-table/freeform-table) e [Creare progetti in Customer Journey Analytics](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/build-workspace-project/create-projects).
 
 Quando i dati sono visualizzati correttamente, [distribuisci l&#39;app](/help/guides/deploy-your-app.md) in produzione.
 
@@ -335,7 +336,7 @@ Quando i dati sono visualizzati correttamente, [distribuisci l&#39;app](/help/gu
 | **La pagina** mostra `mcp:<code identifier>`, ma **l&#39;intento dell&#39;utente** e i campi dell&#39;azione sono vuoti | L&#39;archivio del gestore utilizza `@adobe/llm-apps-runtime` 1.2.0 o versione successiva e l&#39;utente ha distribuito dopo l&#39;aggiornamento. Vedi [Prima di iniziare](#before-you-begin). |
 | **Intento utente** è vuoto per alcune azioni | La regola di elaborazione del [passaggio 4](#processing-rule) utilizza le variabili di dati di contesto esattamente come mostrato, in minuscolo, e l&#39;eVar corretto. L&#39;azione ha **[!UICONTROL Raccogli intento utente]** attivato. La regola si applica solo ai dati raccolti dopo averli salvati. |
 | [!DNL Customer Journey Analytics] mostra un numero inferiore di eventi rispetto al set di dati | **[!UICONTROL Importazione di tutti i nuovi dati]** in corso. Gli eventi senza un’identità primaria vengono ignorati, ad esempio le chiamate di azione provenienti da piattaforme che non forniscono un ID utente. |
-| Non puoi modificare l’ID dello stream di dati o disattivare Analytics | Queste impostazioni sono di sola lettura in Impostazioni app dopo l’attivazione. Contatta il team delle app LLM per assistenza. Per instradare i dati altrove, modifica la suite di rapporti o il set di dati nel flusso di dati stesso. |
+| Non puoi modificare l’ID dello stream di dati o disattivare Analytics | Queste impostazioni sono di sola lettura nelle impostazioni dell&#39;app dopo l&#39;attivazione. Contatta il team delle app LLM per assistenza. Per instradare i dati altrove, modifica la suite di rapporti o il set di dati nel flusso di dati stesso. |
 
 ## Passaggio successivo {#whats-next}
 

@@ -1,9 +1,9 @@
 ---
 title: Configurare le variabili e i segreti dell’app
 description: Aggiungi variabili specifiche dell’ambiente all’app Adobe LLM Apps, leggetele in un gestore delle azioni, distribuitele e risolvi i problemi più comuni.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1184'
+source-wordcount: '1216'
 ht-degree: 1%
 ---
 
@@ -27,6 +27,7 @@ Le variabili contengono impostazioni non sensibili. I segreti sono destinati a v
 
 Hai bisogno di:
 
+- **Autorizzazione a modificare l&#39;app.** Per un&#39;app con archivi personalizzati, se l&#39;app mostra **[!UICONTROL Sola lettura]**, non puoi aggiungere, aggiornare o eliminare variabili. Consulta [Autorizzazioni per creare e gestire le app](/help/guides/permissions.md#read-only).
 - **Accedi all&#39;archivio del gestore dell&#39;app** per aggiornare i gestori che devono leggere le variabili.
 - **`@adobe/llm-apps-runtime`1.1.0 o versione successiva** in tale archivio. Controlla la versione prima di utilizzare l’helper seguente.
 
@@ -122,7 +123,7 @@ Per configurare l&#39;altro ambiente, selezionare l&#39;ambiente in **[!UICONTRO
 
 ### Aggiornare una variabile {#update-or-delete}
 
-1. Selezionare il controllo di modifica nella riga della variabile.
+1. Select il controllo di modifica sulla riga della variabile.
 2. Rivedi il **[!UICONTROL valore corrente]** della variabile e immetti un **[!UICONTROL nuovo valore]**.
 
    ![Aggiorna GREETING_PREFIX — cambia il valore da Good Day a Howdy](/help/assets/guide-app-variables/update-variable-dialog.png)
@@ -135,7 +136,7 @@ L’aggiornamento di una variabile ne modifica solo il valore. **impossibile** r
 ### Eliminare una variabile {#delete-a-variable}
 
 1. Controlla se per qualsiasi azione è ancora necessaria la variabile. Se necessario, aggiorna e invia il gestore **first**.
-2. Selezionare il controllo Elimina nella riga della variabile. Per eliminare più voci, selezionare le relative caselle di controllo e scegliere **[!UICONTROL Elimina]**.
+2. Select il controllo delete nella riga della variabile. Per eliminare più voci, selezionare le relative caselle di controllo e scegliere **[!UICONTROL Elimina]**.
 3. Rivedi i nomi nella finestra di conferma, quindi seleziona **[!UICONTROL Elimina]**.
 
    ![Elimina GREETING_PREFIX — conferma l&#39;eliminazione definitiva](/help/assets/guide-app-variables/delete-variable-dialog.png)
@@ -167,7 +168,7 @@ L’aggiornamento di una variabile ne modifica solo il valore. **impossibile** r
 | *Esiste già una variabile con questo nome* | Aggiorna invece la variabile esistente. |
 | *La variabile è stata appena modificata altrove* | Aggiorna la pagina e riprova. |
 | *Impossibile caricare le variabili* | Ricarica la pagina. Se l’errore persiste, controlla di avere accesso all’app. |
-| L’azione non utilizza il nuovo valore | Verifica di aver distribuito **dopo** il salvataggio della variabile e di aver testato lo stesso ambiente. Conferma che la modifica del gestore è stata inviata e che il nome della variabile corrisponde esattamente a **1&rbrace;.**&#x200B;**[!UICONTROL Ultimo aggiornamento]** mostra quando hai salvato il valore, non quando hai distribuito l&#39;app. |
+| L’azione non utilizza il nuovo valore | Verifica di aver distribuito **dopo** il salvataggio della variabile e di aver testato lo stesso ambiente. Conferma che la modifica del gestore è stata inviata e che il nome della variabile corrisponde esattamente a **1}.****[!UICONTROL Ultimo aggiornamento]** mostra quando hai salvato il valore, non quando hai distribuito l&#39;app. |
 | `getVariable is not a function` | L’app utilizza un runtime precedente alla versione 1.1.0. Aggiornalo come descritto in [Prima di iniziare](#before-you-begin), quindi distribuiscilo. |
 | L’azione non riesce dopo aver eliminato una variabile | Aggiungi nuovamente la variabile o aggiorna il gestore in modo che non sia più necessario, quindi distribuiscilo. |
 
