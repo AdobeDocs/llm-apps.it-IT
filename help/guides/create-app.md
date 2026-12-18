@@ -74,7 +74,7 @@ Al termine dell&#39;installazione, nella pagina dell&#39;app viene visualizzato 
 
 1. **Verifica l&#39;app e condividi il collegamento con i tuoi colleghi.** Seleziona **[!UICONTROL Copia URL]** per copiare il collegamento **[!UICONTROL Ambiente di test]**, l&#39;URL del server MCP di staging dell&#39;app. Utilizzalo per testare l&#39;app in [ChatGPT](/help/guides/test-in-chatgpt.md) o [Claude](/help/guides/test-in-claude.md) e condividerla con il tuo team. Seleziona **[!UICONTROL Consulta le linee guida]** per informazioni sui test.
 1. **Controlla le azioni e i widget creati per te.** Ogni scheda mostra un’azione e un’anteprima del relativo widget. Seleziona **[!UICONTROL Gestisci azioni]** per aprire le azioni, modificarle o aggiungerne di nuove. Vedi [Verifica le azioni generate](/help/guides/creating-actions.md#review-generated-actions).
-1. **Personalizza l&#39;app e implementa le modifiche.** Modificare la regola business nell&#39;archivio del gestore o nell&#39;interfaccia utente nell&#39;archivio widget, quindi selezionare **[!UICONTROL Distribuisci]**. Guida alla personalizzazione di Select ****. Vedi [Personalizzare un gestore generato](/help/guides/customize-handler.md) e [Personalizzare un widget generato](/help/guides/widgets.md).
+1. **Personalizza l&#39;app e implementa le modifiche.** Modificare la regola business nell&#39;archivio del gestore o nell&#39;interfaccia utente nell&#39;archivio widget, quindi selezionare **[!UICONTROL Distribuisci]**. Guida alla personalizzazione di Select **&#x200B;**. Vedi [Personalizzare un gestore generato](/help/guides/customize-handler.md) e [Personalizzare un widget generato](/help/guides/widgets.md).
 
 ### Utilizzare gli archivi Playground {#playground-repository-access}
 
