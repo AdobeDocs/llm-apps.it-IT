@@ -1,9 +1,9 @@
 ---
 title: Risoluzione dei problemi relativi alle app Adobe LLM
 description: Risolvere i problemi comuni relativi a infrastruttura, generazione di azioni, gestore, widget, distribuzione, autenticazione e connessione alla piattaforma LLM.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1674'
+source-wordcount: '1847'
 ht-degree: 0%
 ---
 
@@ -20,8 +20,12 @@ Inizia con il sintomo osservabile. Durante la risoluzione dei problemi, non cond
 | Sintomo | Cosa provare |
 |---------|-------------|
 | Configurazione dell’app Playground non riuscita | Leggi l&#39;errore in **[!UICONTROL L&#39;installazione non è stata completata]**, quindi seleziona **[!UICONTROL Riprova]**. Se la pagina non riesce a controllare l&#39;avanzamento, selezionare **[!UICONTROL Controlla di nuovo]**; l&#39;installazione continua in background. Se **[!UICONTROL L&#39;app non è stata distribuita nello stage]** viene visualizzata, esaminare le azioni e distribuire l&#39;app manualmente. Vedi [Creare un&#39;app Playground](/help/guides/create-app.md#playground-setup) |
-| **[!UICONTROL Controlla sito Web]**: impossibile raggiungere il sito Web | Conferma che l&#39;indirizzo sia un sito web HTTPS pubblico che viene caricato senza effettuare l&#39;accesso, quindi controlla di nuovo. Il controllo apre il sito nello stesso modo in cui viene avviata la generazione dell’azione. Vedi [Creare un&#39;app Playground](/help/guides/create-app.md#playground) |
 | Nessun programma AEM disponibile | Chiedi all’amministratore l’accesso al programma. Se il caricamento non è riuscito, selezionare **Riprova a caricare i programmi** |
+| Nessun ambiente AEM è idoneo o non è possibile crearlo nell’ambiente selezionato | Per l&#39;ambiente di authoring o pubblicazione è necessario disporre del ruolo Sviluppatore, dell&#39;accesso App Builder attivo e dell&#39;appartenenza in **Utenti** nel profilo Amministratori AEM. Vedi [Autorizzazioni per creare e gestire le app](/help/guides/permissions.md#own-repositories) |
+| L&#39;app mostra **[!UICONTROL Sola lettura]** oppure i pulsanti non sono disponibili | Select **[!UICONTROL Sola lettura]** per visualizzare l&#39;accesso mancante, quindi richiederlo all&#39;amministratore. Se **[!UICONTROL non è stato possibile controllare l&#39;accesso.]** viene invece visualizzato aggiorna la pagina. Vedi [App di sola lettura](/help/guides/permissions.md#read-only) |
+| Una modifica o una distribuzione non riesce e genera un errore di autorizzazione | Ogni modifica apportata a un’app con i tuoi archivi richiede lo stesso accesso. Ricarica la pagina. Se nell&#39;app è visualizzato **[!UICONTROL Sola lettura]**, selezionala per visualizzare l&#39;accesso mancante, quindi chiedilo all&#39;amministratore. Vedi [Autorizzazioni per creare e gestire le app](/help/guides/permissions.md#own-repositories) |
+| **[!UICONTROL Viene visualizzato il collegamento dell&#39;app a un ambiente AEM]** | L&#39;app è stata creata prima che le app fossero collegate a un ambiente, in modo che nessuno possa modificarla. Select, l&#39;ambiente e il programma, se l&#39;app non contiene alcun elemento, quindi selezionare **[!UICONTROL Collega app]**. Vedi [Collega un&#39;app esistente](/help/guides/permissions.md#link-existing-app) |
+| La convalida dell’archivio richiede l’accesso al ruolo Sviluppatore o Amministratori AEM | Chiedi all&#39;amministratore l&#39;accesso elencato, quindi seleziona di nuovo **Convalida archivio**. Vedi [Autorizzazioni per creare e gestire le app](/help/guides/permissions.md#own-repositories) |
 | I nuovi archivi non vengono visualizzati | Aggiungere il repository al programma Cloud Manager come repository privato e attendere che il relativo stato sia **Pronto**, quindi riaprire l&#39;elenco dei repository. Gli archivi in hosting da Adobe in Cloud Manager non sono supportati |
 | Nessun sito Edge Delivery Services collegato | Un archivio di widget che non si trova su GitHub deve essere collegato a un sito EDS in Cloud Manager con Bring Your Own Git. Collegalo, quindi seleziona di nuovo **Convalida archivio**. Vedi [Porta il tuo Git](https://www.aem.live/developer/byo-git) |
 | Convalida dell&#39;archivio azioni o widget non riuscita | Utilizza un progetto esistente compatibile o un archivio vuoto. Usa archivi separati per azioni e widget, quindi seleziona di nuovo **Convalida archivio** |
@@ -47,7 +51,7 @@ Inizia con il sintomo osservabile. Durante la risoluzione dei problemi, non cond
 |---------|-------------|
 | Widget non eseguito rendering | Verifica l’URL dello script, l’URL del widget, HTTPS, la pubblicazione EDS, i domini CSP e le intestazioni CORS |
 | Il widget esegue il rendering ma non mostra dati | Chiamare il gestore con MCP Inspector e confrontare la relativa forma `structuredContent` con i campi letti da `bridge.toolResult` |
-| Il widget funziona in anteprima diretta ma non in ChatGPT | L’anteprima diretta potrebbe utilizzare dati di esempio. Verifica il risultato del gestore distribuito e verifica che l’origine EDS sia consentita da CORS e CSP |
+| Il widget funziona in anteprima diretta ma non nella piattaforma LLM | L’anteprima diretta potrebbe utilizzare dati di esempio. Verifica il risultato del gestore distribuito e verifica che l’origine EDS sia consentita da CORS e CSP |
 | La richiesta del browser è bloccata | Aggiungi solo l’origine richiesta al campo CSP corretto e ridistribuisci |
 | L’editor intestazioni HTTP non può salvare la configurazione | Utilizza il [Servizio di configurazione AEM](https://aem.live/docs/config-service-setup) o chiedi all&#39;amministratore EDS di inizializzare la configurazione delle intestazioni del sito |
 

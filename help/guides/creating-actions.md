@@ -1,9 +1,9 @@
 ---
 title: Creare azioni
 description: Genera azioni di Adobe LLM App da un sito Web pubblico, segui l’avanzamento della generazione, rivedi il lavoro generato o scegli la creazione manuale delle azioni.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1074'
+source-wordcount: '1104'
 ht-degree: 0%
 ---
 
@@ -26,6 +26,8 @@ Il modo in cui ottieni le azioni dipende da come [hai creato l&#39;app](/help/gu
 
 Questa scelta si applica alle app con archivi personalizzati. Apri la pagina dell’app.
 
+Per generare o rivedere le azioni, devi disporre dell&#39;autorizzazione per modificare l&#39;app. Se nella pagina dell&#39;app è visualizzato **[!UICONTROL Sola lettura]**, questi controlli non sono disponibili. Vedere [Autorizzazioni per la creazione e la gestione delle app](/help/guides/permissions.md#own-repositories).
+
 Nella sezione **[!UICONTROL Azioni]**, **[!UICONTROL Come desideri che vengano create le azioni?]** offre due opzioni:
 
 | Scelta | Utilizzala quando |
@@ -37,9 +39,9 @@ La creazione dell’app non seleziona nessuna di queste opzioni.
 
 ## Generare azioni da un sito Web {#generate-from-website}
 
-1. Seleziona **[!UICONTROL Genera azioni automaticamente]**.
+1. **[!UICONTROL Genera automaticamente azioni]** in Select.
 2. In **[!UICONTROL Il tuo sito Web]**, immetti un sito Web HTTPS pubblico che rappresenti i prodotti, i servizi o le attività dei clienti del tuo marchio. Questo esempio utilizza `https://frescopa.coffee/`.
-3. Seleziona **[!UICONTROL Genera le mie azioni]**.
+3. **[!UICONTROL Genera le mie azioni]** in Select.
 
 ![Azioni - generazione automatica selezionata con il sito Web pubblico immesso prima dell&#39;avvio](/help/assets/guide-creating-actions/build-choice.png)
 
@@ -49,7 +51,7 @@ Selezionando **[!UICONTROL Genera le mie azioni]** inizia la generazione; l&#39;
 
 ### Progresso della generazione
 
-Nella pagina dell&#39;app sono visualizzate **[!UICONTROL azioni generate]**. Seleziona **[!UICONTROL Vai alle azioni]** oppure apri **[!UICONTROL Azioni]** dalla navigazione per seguire l&#39;avanzamento.
+Nella pagina dell&#39;app sono visualizzate **[!UICONTROL azioni generate]**. **[!UICONTROL Vai alle azioni]** o apri **[!UICONTROL Azioni]** dalla navigazione per seguire l&#39;avanzamento.
 
 L’interfaccia utente stima fino a 30 minuti per la generazione. Lascia la pagina e torna in un secondo momento, se necessario.
 
@@ -101,7 +103,7 @@ La revisione non è implementazione. Le azioni non sono disponibili tramite il s
 Se preferisci non generare azioni da un sito web:
 
 1. Nella scelta per la creazione di azioni della pagina dell&#39;app, seleziona **[!UICONTROL Le azioni verranno create io stesso]**.
-2. Seleziona **[!UICONTROL Creerò le mie azioni]**.
+2. Select **[!UICONTROL Creerò le mie azioni]**.
 3. Nella pagina Azioni selezionare **[!UICONTROL Crea azione]**.
 4. Segui [Crea un&#39;azione da zero](/help/guides/create-action.md) per definire i metadati, implementare un gestore e connettere un widget, se necessario.
 

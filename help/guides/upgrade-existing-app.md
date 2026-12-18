@@ -1,9 +1,9 @@
 ---
 title: Aggiornare un’app esistente
 description: Aggiorna il runtime di un’app Adobe LLM precedente e il SDK EDS prima di abilitare Adobe Analytics o Customer Journey Analytics.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '806'
+source-wordcount: '831'
 ht-degree: 0%
 ---
 
@@ -20,6 +20,8 @@ Utilizzare questa guida solo se l&#39;app utilizza `@adobe/llm-apps-runtime` pri
 ## Prima di iniziare {#before-you-begin}
 
 È necessario accedere all&#39;archivio del gestore e, per le app con widget EDS, all&#39;archivio EDS collegato all&#39;app. Per un&#39;app Playground, [invitati come collaboratore](/help/guides/create-app.md#playground-repository-access) prima di apportare aggiornamenti. Vedi [Utilizzo degli archivi Playground](/help/guides/create-app.md#playground-repository-access).
+
+Per ridistribuire un&#39;app con i propri archivi, è necessaria l&#39;autorizzazione [per modificare l&#39;app](/help/guides/permissions.md#own-repositories). Se nell&#39;app è visualizzato **[!UICONTROL Sola lettura]**, vedere [App di sola lettura](/help/guides/permissions.md#read-only).
 
 Non è necessario creare un&#39;altra app. Aggiorna solo i componenti che si trovano sotto le versioni supportate. Puoi riutilizzare la configurazione Adobe esistente che soddisfa i [requisiti di installazione di Analytics](/help/guides/analytics-setup.md#setup-checklist).
 

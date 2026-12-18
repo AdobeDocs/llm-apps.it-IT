@@ -1,9 +1,9 @@
 ---
 title: Configurare le estensioni ChatGPT
 description: Configurare le estensioni ChatGPT, inclusi i punti di ingresso globali supportati anche in Claude, con requisiti e risoluzione dei problemi.
-source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1891'
+source-wordcount: '1906'
 ht-degree: 0%
 ---
 
@@ -13,7 +13,7 @@ ht-degree: 0%
 >
 >Le app LLM sono disponibili per tutti i clienti di AEM Sites Cloud Service che desiderano sviluppare e gestire le proprie app. Una volta avviato il conteggio, ogni chiamata all’app verrà conteggiata nelle richieste di contenuto AEM Sites del cliente. Adobe annuncerà il tasso di misurazione e la data di inizio prima che il conteggio abbia effetto.
 
-Queste impostazioni utilizzano i metadati dell&#39;estensione OpenAI e sono configurate in **[!UICONTROL Estensioni ChatGPT]**. **I punti di ingresso globali funzionano anche in[!DNL Claude]** utilizzando gli stessi metadati `openai/`. Non è necessaria alcuna configurazione separata. Questa compatibilità si applica solo ai punti di ingresso globali, non ai punti di ingresso Thread o File, alle preferenze di visualizzazione, alle menzioni del compositore o alle funzioni aggiuntive del widget ChatGPT in questa guida.
+Queste impostazioni utilizzano i metadati dell&#39;estensione OpenAI e sono configurate in **[!UICONTROL Estensioni ChatGPT]**. **I punti di ingresso globali funzionano anche in[!DNL Claude]** utilizzando gli stessi metadati `openai/`. Non è necessaria alcuna configurazione separata. La preferenza **[!UICONTROL Visualizzazione iniziale]** si applica anche a [!DNL Claude]. I punti di ingresso Thread e File, le modalità di visualizzazione supportate, le menzioni del compositore e le funzioni aggiuntive del widget ChatGPT in questa guida si applicano solo a [!DNL ChatGPT].
 
 Utilizza le **[!UICONTROL estensioni ChatGPT]** per consentire alle persone di aprire direttamente l&#39;app, tenerla accanto a una conversazione, visualizzare i file supportati o trovare elementi durante la composizione di un messaggio.
 
@@ -25,7 +25,7 @@ I contorni rossi nelle schermate evidenziano i controlli utilizzati nei passaggi
 
 Hai bisogno di:
 
-- Un&#39;app LLM esistente, l&#39;autorizzazione a modificarne le azioni e un&#39;azione di lavoro per l&#39;attività.
+- Un&#39;app LLM esistente, l&#39;autorizzazione per modificarla e un&#39;azione di lavoro per l&#39;attività. Se nell&#39;app è visualizzato **[!UICONTROL Sola lettura]**, vedere [App di sola lettura](/help/guides/permissions.md#read-only).
 - Un widget pubblicato per l’apertura diretta o la visualizzazione di file. Le azioni di solo testo possono fornire la ricerca di menzioni, ma non punti di ingresso.
 - `@adobe/llm-apps-runtime` 1.3.0 e, per le funzionalità del widget, `@adobe/llmapps-sdk` 0.2.1 o versioni successive supportate. Chiedi al gestore dell&#39;app di confermare entrambe le versioni e, se necessario, aggiornare gli script del widget servito.
 - Un&#39;app connessa e un client compatibile. Per [!DNL ChatGPT], selezionare [supporto piattaforma](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#platform-support).
@@ -38,11 +38,11 @@ Hai bisogno di:
 
 1. Apri l&#39;app e seleziona **[!UICONTROL Azioni]**.
 1. Apri l’azione da configurare.
-1. Selezionare la scheda **[!UICONTROL Estensioni ChatGPT]**.
+1. Select la scheda **[!UICONTROL Estensioni ChatGPT]**.
 
 La scheda è disponibile anche durante la creazione dell’azione. Questa guida utilizza un’azione esistente rivista.
 
-Seleziona **[!UICONTROL Salva modifiche]** dopo la modifica. Per pubblicare la configurazione, segui [Distribuisci l&#39;app](/help/guides/deploy-your-app.md), quindi [aggiorna la connessione ChatGPT](/help/guides/test-in-chatgpt.md#refresh-after-app-changes) o segui le [istruzioni di prova del connettore Claude](/help/guides/test-in-claude.md).
+Select **[!UICONTROL Salva modifiche]** dopo la modifica. Per pubblicare la configurazione, segui [Distribuisci l&#39;app](/help/guides/deploy-your-app.md), quindi [aggiorna la connessione ChatGPT](/help/guides/test-in-chatgpt.md#refresh-after-app-changes) o segui le [istruzioni di prova del connettore Claude](/help/guides/test-in-claude.md).
 
 ## Scegli dove le persone aprono la tua app {#configure-entrypoints}
 
@@ -124,13 +124,12 @@ Per un visualizzatore catalogo CSV preparato:
 
 In **[!UICONTROL Modalità di visualizzazione]**:
 
-1. Imposta **[!UICONTROL Visualizzazione quando avviato dal modello]** su `inline`, `fullscreen` o **[!UICONTROL Nessuna preferenza]**.
-1. Selezionare le **[!UICONTROL modalità di visualizzazione delle risorse supportate dal widget]**: In linea, Schermo intero o entrambe. Lascia entrambe deselezionate per utilizzare i valori predefiniti dell&#39;host.
-1. Scegliere **[!UICONTROL Visualizzazione risorsa iniziale]**. Se hai selezionato le modalità supportate, devi includere la modalità iniziale.
+1. Select le **[!UICONTROL modalità di visualizzazione delle risorse supportate dal widget]**: **[!UICONTROL In linea]**, **[!UICONTROL A schermo intero]** o entrambe. Lascia entrambe deselezionate per utilizzare i valori predefiniti dell&#39;host.
+1. Imposta **[!UICONTROL Visualizzazione iniziale]** su **[!UICONTROL Impostazione predefinita host]**, **[!UICONTROL In linea]** o **[!UICONTROL Schermo intero]**. Se hai selezionato le modalità supportate, devi includere la modalità iniziale. La stessa preferenza si applica quando il modello avvia il widget e in [!DNL Claude].
 
-Queste sono le preferenze; [!DNL ChatGPT] sceglie la presentazione finale. Schermo intero non crea una scheda del pannello laterale: utilizza un punto di ingresso Thread per tale scheda.
+Queste sono le preferenze; l&#39;host sceglie la presentazione finale. Schermo intero non crea una scheda del pannello laterale: utilizza un punto di ingresso Thread per tale scheda.
 
-![Modalità di visualizzazione - In linea e Schermo intero deselezionati, visualizzazione risorsa iniziale impostata su Host predefinito e avvio modello impostato su Nessuna preferenza](/help/assets/guide-chatgpt-extensions/display-settings.png)
+![Modalità di visualizzazione - In linea e Schermo intero deselezionate e Visualizzazione iniziale impostata sull&#39;host predefinito; i contorni rossi contrassegnano entrambe le impostazioni](/help/assets/guide-chatgpt-extensions/display-settings.png)
 
 Verifica che il widget rimanga utilizzabile in ogni modalità pubblicizzata.
 
@@ -176,7 +175,7 @@ I messaggi di base dei widget e altre API standard di SDK non sono solo ChatGPT.
 
 ## Modificare o rimuovere un’estensione {#change-or-remove}
 
-Nella stessa scheda, deselezionare la casella di controllo del punto di ingresso o disattivare **[!UICONTROL Abilita menzioni compositore]**. Deseleziona File se non rimangono estensioni. Per rimuovere l&#39;icona condivisa, selezionare **[!UICONTROL Cancella icona]**. Per ripristinare i valori predefiniti di visualizzazione, selezionare **[!UICONTROL Nessuna preferenza]**, cancellare le modalità supportate e selezionare **[!UICONTROL Host predefinito]**.
+Nella stessa scheda, deselezionare la casella di controllo del punto di ingresso o disattivare **[!UICONTROL Abilita menzioni compositore]**. Deseleziona File se non rimangono estensioni. Per rimuovere l&#39;icona condivisa, selezionare **[!UICONTROL Cancella icona]**. Per ripristinare i valori predefiniti di visualizzazione, cancellare le modalità supportate e impostare **[!UICONTROL Visualizzazione iniziale]** su **[!UICONTROL Impostazione predefinita host]**.
 
 La rimozione di un punto di ingresso non comporta l&#39;eliminazione dell&#39;azione o dei file utente. Vedi [definizioni e regole dei campi](/help/reference/reference-docs.md#chatgpt-extension-fields).
 
@@ -189,13 +188,13 @@ La rimozione di un punto di ingresso non comporta l&#39;eliminazione dell&#39;az
 | Errore durante l&#39;installazione o la visualizzazione del file | Aggiungere un&#39;estensione supportata, confermare l&#39;input Oggetto `file` e utilizzare un client desktop compatibile. Il widget deve implementare tale formato di file |
 | Salvataggio file non riuscito | Conferma il supporto per la modifica e l’autorizzazione di scrittura. Risolvere i conflitti anziché sovrascrivere i contenuti più recenti; ridurre i contenuti di dimensioni eccessive |
 | Impossibile salvare l’URL dell’icona | Inserisci un URL immagine o un URI dati valido oppure cancella l’icona opzionale. Preferisci un URL immagine HTTPS pubblico |
-| Impostazione di visualizzazione rifiutata o ignorata | Includi la modalità iniziale tra le modalità supportate. ChatGPT controlla la presentazione finale |
+| Impostazione di visualizzazione rifiutata o ignorata | Includi la modalità iniziale tra le modalità supportate. L&#39;host controlla la presentazione finale |
 | Le menzioni non possono essere abilitate | Verificare il comportamento di sola lettura, la visibilità dell&#39;app e l&#39;input `query`. Salva la rimozione del provider precedente prima di abilitarne la sostituzione |
 | La ricerca non restituisce alcun elemento o un errore | Prova con un elemento noto. I risultati vuoti possono essere validi; segnala gli elementi noti mancanti o gli errori al gestore di ricerca |
-| Impossibile caricare le azioni | Utilizza **[!UICONTROL Riprova a caricare le azioni dell&#39;app]** o **[!UICONTROL Aggiorna azioni dell&#39;app]** quando offerti |
+| Impossibile caricare le azioni | Utilizza **[!UICONTROL Riprova a caricare le azioni dell&#39;app]** quando vengono offerte |
 | Creazione bozza non riuscita | Controlla il supporto client. Non inviare automaticamente un messaggio inteso come bozza |
 | Mancano le modifiche salvate | Distribuisci nell’ambiente testato, aggiorna la connessione e conferma la pubblicazione delle modifiche al widget |
-| Salvataggio dei blocchi di entrypoint delle impostazioni non supportato | Selezionare le caselle di controllo Global, Thread o File supportate oppure lasciare deselezionato tutto |
+| Salvataggio dei blocchi di entrypoint delle impostazioni non supportato | Select le caselle di controllo Global, Thread o File supportate oppure lascia deselezionato tutto |
 
 Per supporto, registra l’app, l’ambiente, il client, il passaggio non riuscito e l’errore visibile. Non includere token, URL privati o dati sensibili.
 

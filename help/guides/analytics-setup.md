@@ -1,10 +1,10 @@
 ---
 title: Configurare Adobe Analytics e Customer Journey Analytics
 description: Inoltra gli eventi delle app Adobe LLM alla tua suite di rapporti Adobe Analytics e alla visualizzazione dati di Customer Journey Analytics attraverso un flusso di dati Adobe Experience Platform.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2976'
-ht-degree: 2%
+source-wordcount: '3006'
+ht-degree: 3%
 ---
 
 # Configurare Adobe Analytics e Customer Journey Analytics {#analytics-setup}
@@ -45,6 +45,7 @@ Hai bisogno di:
 
 - **Runtime e SDK supportati** L&#39;archivio del gestore deve utilizzare `@adobe/llm-apps-runtime` 1.2.0 o versione successiva. Per i widget EDS, utilizza le app LLM SDK 0.1.13 o versioni successive. Per aggiornare un&#39;app meno recente all&#39;ultimo runtime e a SDK prima di abilitare Analytics, segui [Aggiornare un&#39;app esistente](/help/guides/upgrade-existing-app.md). Le app che soddisfano questi requisiti non necessitano di un aggiornamento.
 - **I gruppi di campi agenti.** L&#39;organizzazione deve essere abilitata per i gruppi di campi Informazioni agente ed Evento di conversazione. Se questi gruppi di campi non vengono visualizzati quando aggiungi gruppi di campi a uno schema, contatta il team del tuo account di Adobe. Consulta [Implementare Informazioni Sulla Conversazione](https://experienceleague.adobe.com/it/docs/analytics-platform/using/conversation-insights/implement#schema-and-datasets). Le chiamate di azione sono registrate nel campo `agenticExperience.tools` di Informazioni sull&#39;agente, che si trova in Beta in [!DNL Experience Platform].
+- **Autorizzazione a modificare l&#39;app.** Per un’app con archivi personalizzati, salvare le impostazioni di Analytics e distribuire modifica l’app. Consulta [Autorizzazioni per creare e gestire le app](/help/guides/permissions.md#own-repositories).
 - **[!DNL Experience Platform]autorizzazioni** per creare spazi dei nomi delle identità, schemi, set di dati e flussi di dati nella sandbox.
 - **Per [!DNL Adobe Analytics]:** autorizzazione a gestire suite di rapporti e regole di elaborazione. Per impostazione predefinita, gli amministratori di prodotto hanno entrambi.
 - **Per [!DNL Customer Journey Analytics]:** accesso amministratore prodotto per creare connessioni e visualizzazioni dati.
@@ -227,17 +228,17 @@ Quindi copia il **[!UICONTROL ID Datastream]** dai dettagli dello stream di dati
 
 >[!IMPORTANT]
 >
->Dopo il salvataggio, lo stream di dati è di sola lettura in Impostazioni app. Contatta il team delle app LLM per modificarlo o per disattivare Analytics. Controlla l’ID dello stream di dati prima di salvare. Puoi comunque modificare la suite di rapporti e il set di dati nel flusso di dati stesso.
+>Dopo il salvataggio, lo stream di dati è di sola lettura nelle impostazioni dell’app. Contatta il team delle app LLM per modificarlo o per disattivare Analytics. Controlla l’ID dello stream di dati prima di salvare. Puoi comunque modificare la suite di rapporti e il set di dati nel flusso di dati stesso.
 
 1. Apri l&#39;app e seleziona **[!UICONTROL Impostazioni]** nel menu di navigazione a sinistra.
-2. Selezionare la scheda **[!UICONTROL Analytics]**.
+2. Select la scheda **[!UICONTROL Analytics]**.
 3. Attiva **[!UICONTROL Abilita Analytics]**.
 4. In **[!UICONTROL ID Datastream]**, incolla l&#39;ID da [Passaggio 5](#datastream).
 5. In **[!UICONTROL Requisiti]**, seleziona **[!UICONTROL Visualizza dettagli]** e verifica che l&#39;app soddisfi tutti i requisiti.
 
    ![Impostazioni app, scheda Analytics - Abilita Analytics attivato, un campo ID Datastream vuoto e l&#39;elenco dei requisiti espanso](/help/assets/guide-analytics/analytics-settings.png)
 
-6. Seleziona **[!UICONTROL Salva modifiche]**.
+6. Select **[!UICONTROL Salva modifiche]**.
 7. [Distribuisci l&#39;app](/help/guides/deploy-your-app.md) in Stage. L’impostazione ha effetto sulla prossima distribuzione di ogni ambiente.
 
 >[!NOTE]
@@ -335,7 +336,7 @@ Quando i dati sono visualizzati correttamente, [distribuisci l&#39;app](/help/gu
 | **La pagina** mostra `mcp:<code identifier>`, ma **l&#39;intento dell&#39;utente** e i campi dell&#39;azione sono vuoti | L&#39;archivio del gestore utilizza `@adobe/llm-apps-runtime` 1.2.0 o versione successiva e l&#39;utente ha distribuito dopo l&#39;aggiornamento. Vedi [Prima di iniziare](#before-you-begin). |
 | **Intento utente** è vuoto per alcune azioni | La regola di elaborazione del [passaggio 4](#processing-rule) utilizza le variabili di dati di contesto esattamente come mostrato, in minuscolo, e l&#39;eVar corretto. L&#39;azione ha **[!UICONTROL Raccogli intento utente]** attivato. La regola si applica solo ai dati raccolti dopo averli salvati. |
 | [!DNL Customer Journey Analytics] mostra un numero inferiore di eventi rispetto al set di dati | **[!UICONTROL Importazione di tutti i nuovi dati]** in corso. Gli eventi senza un’identità primaria vengono ignorati, ad esempio le chiamate di azione provenienti da piattaforme che non forniscono un ID utente. |
-| Non puoi modificare l’ID dello stream di dati o disattivare Analytics | Queste impostazioni sono di sola lettura in Impostazioni app dopo l’attivazione. Contatta il team delle app LLM per assistenza. Per instradare i dati altrove, modifica la suite di rapporti o il set di dati nel flusso di dati stesso. |
+| Non puoi modificare l’ID dello stream di dati o disattivare Analytics | Queste impostazioni sono di sola lettura nelle impostazioni dell&#39;app dopo l&#39;attivazione. Contatta il team delle app LLM per assistenza. Per instradare i dati altrove, modifica la suite di rapporti o il set di dati nel flusso di dati stesso. |
 
 ## Passaggio successivo {#whats-next}
 

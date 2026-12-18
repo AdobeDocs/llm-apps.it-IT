@@ -1,9 +1,9 @@
 ---
 title: Campi azione e widget
 description: Definizioni dei campi per metadati di azioni, parametri, widget, CSP e autorizzazioni nelle app Adobe LLM.
-source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1197'
+source-wordcount: '1207'
 ht-degree: 2%
 ---
 
@@ -125,7 +125,7 @@ L’informativa sulla sicurezza dei contenuti controlla quali domini esterni l�
 
 ## Campi dell’estensione ChatGPT {#chatgpt-extension-fields}
 
-Queste impostazioni facoltative utilizzano i metadati dell’estensione OpenAI. I punti di ingresso globali funzionano anche in [!DNL Claude] utilizzando gli stessi metadati e la stessa configurazione di `openai/`. Questa compatibilità non si estende alle altre impostazioni in questa sezione. La disponibilità varia in base all&#39;host e al client. Per i requisiti e i passaggi, consulta [Configurare le estensioni ChatGPT](/help/guides/chatgpt-extensions.md).
+Queste impostazioni facoltative utilizzano i metadati dell’estensione OpenAI. I punti di ingresso globali funzionano anche in [!DNL Claude] utilizzando gli stessi metadati e la stessa configurazione di `openai/` e **Visualizzazione iniziale** imposta anche la preferenza di visualizzazione di [!DNL Claude]. Le altre impostazioni in questa sezione si applicano solo a [!DNL ChatGPT]. La disponibilità varia in base all&#39;host e al client. Per i requisiti e i passaggi, consulta [Configurare le estensioni ChatGPT](/help/guides/chatgpt-extensions.md).
 
 ### Punti di ingresso e icone delle azioni
 
@@ -145,9 +145,8 @@ Queste impostazioni del widget sono separate dai punti di ingresso. L’host sce
 
 | Campo | Scelte e comportamento predefinito |
 |---|---|
-| **Visualizza quando avviato dal modello** | `inline`, `fullscreen` o **Nessuna preferenza** |
 | **Modalità di visualizzazione risorse supportate** | **In linea**, **A schermo intero** o entrambi. Nessuna delle opzioni selezionate lascia attive le impostazioni predefinite host |
-| **Visualizzazione risorsa iniziale** | **Impostazione predefinita host**, **In linea** o **A schermo intero**. Quando sono selezionate le modalità supportate, è necessario includere la modalità iniziale |
+| **Visualizzazione iniziale** | **Impostazione predefinita host**, **In linea** o **A schermo intero**. Si applica a [!DNL ChatGPT], inclusi gli avvii da parte del modello, e a [!DNL Claude], dove **Schermo intero** richiede il pannello laterale. Quando sono selezionate le modalità supportate, è necessario includere la modalità iniziale |
 
 ### Menzioni del compositore
 

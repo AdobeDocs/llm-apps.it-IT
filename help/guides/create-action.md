@@ -1,9 +1,9 @@
 ---
 title: Creare un’azione da zero
 description: Definisci un’azione nelle app Adobe LLM, quindi crea il gestore e il widget EDS con un assistente alla codifica AI oppure manualmente, testalo e implementalo.
-source-git-commit: a01299ed1498ad865a87dffed1d956e049a76586
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2431'
+source-wordcount: '2453'
 ht-degree: 0%
 ---
 
@@ -29,6 +29,7 @@ Hai bisogno di:
 
 - Un&#39;app LLM.
 - Accesso al gestore dell’app e agli archivi EDS. Per un&#39;app Playground, [invitarti come collaboratore](/help/guides/create-app.md#playground-repository-access).
+- Per un&#39;app con archivi personalizzati, [autorizzazione a modificare l&#39;app](/help/guides/permissions.md#own-repositories). Se nell&#39;app è visualizzato **[!UICONTROL Sola lettura]**, vedere [App di sola lettura](/help/guides/permissions.md#read-only).
 
 ## Integrazione di un’azione
 

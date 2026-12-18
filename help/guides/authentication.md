@@ -1,9 +1,9 @@
 ---
 title: Autenticazione degli utenti finali con il proprio provider di identità
 description: Attiva l’autenticazione dell’utente finale per l’app Adobe LLM in modo che una piattaforma LLM supportata firmi l’utente con il provider di identità prima di richiamare azioni protette.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2151'
+source-wordcount: '2161'
 ht-degree: 0%
 ---
 
@@ -54,6 +54,7 @@ Configura l&#39;autenticazione **per ambiente**. **[!UICONTROL Stage]** e **[!UI
 - Provider di identità OAuth 2.1 o OpenID Connect che emette **JWT** token di accesso firmati con un algoritmo asimmetrico. I token opachi e i token con firma HMAC non sono supportati. Vedi [Requisiti del token](/help/reference/authentication-reference.md#token-requirements).
 - L’accesso come amministratore a quel provider di identità per registrare un’API e un client.
 - L’app è stata distribuita almeno una volta nell’ambiente che stai configurando. L’URL del server MCP distribuito è il valore su cui i token devono avere l’ambito.
+- Per un&#39;app con archivi personalizzati, [autorizzazione a modificare l&#39;app](/help/guides/permissions.md#own-repositories). Se nell&#39;app è visualizzato **[!UICONTROL Sola lettura]**, vedere [App di sola lettura](/help/guides/permissions.md#read-only).
 
 ## Copia l’identificatore della risorsa
 
@@ -119,7 +120,7 @@ Per un&#39;azione **[!UICONTROL Obbligatorio]** o **[!UICONTROL Facoltativo]**, 
 
 Se si seleziona **[!UICONTROL Richiedi autenticazione per tutte le azioni]**, **[!UICONTROL Nessuna]** azioni diventeranno **[!UICONTROL Richieste]**, ma verranno mantenute le azioni già impostate su **[!UICONTROL Facoltative]**. Per richiedere l&#39;accesso per ogni azione, modifica le righe rimanenti **[!UICONTROL Facoltativo]** in **[!UICONTROL Obbligatorio]** singolarmente. Deselezionando la casella di controllo, ogni azione viene restituita a **[!UICONTROL None]**.
 
-Al termine, seleziona **[!UICONTROL Salva]**. Le modifiche alla modalità di autenticazione e all’ambito vengono salvate insieme alle impostazioni a livello di app.
+Al termine, Select **[!UICONTROL Salva]**. Le modifiche alla modalità di autenticazione e all’ambito vengono salvate insieme alle impostazioni a livello di app.
 
 >[!IMPORTANT]
 >
@@ -135,7 +136,7 @@ Al termine, seleziona **[!UICONTROL Salva]**. Le modifiche alla modalità di aut
 
 >[!NOTE]
 >
->Il runtime corrente supporta questo comportamento di autenticazione mista, verificato in base alla versione 1.1.5. Le app distribuite meno recenti potrebbero richiedere un aggiornamento e una ridistribuzione runtime. Alcune build dell’interfaccia utente mostrano ancora un avviso legacy secondo cui Claude richiede l’autenticazione per l’intero connettore. Verifica il runtime distribuito e utilizza l&#39;opzione **[!UICONTROL Accedi quando necessario]** di Claude, invece di fare affidamento sull&#39;avviso.
+>Il runtime corrente supporta questo comportamento di autenticazione mista, verificato in base alla versione 1.1.5. Le app distribuite meno recenti potrebbero richiedere un aggiornamento e una ridistribuzione runtime. Verifica il runtime distribuito e utilizza l&#39;opzione **[!UICONTROL Accedi a Claude quando necessario]**.
 
 ## Distribuire la modifica
 
@@ -210,7 +211,7 @@ Il plug-in o il connettore esistente utilizza la configurazione aggiornata dopo 
 
 ### [!DNL ChatGPT]
 
-Nella finestra di dialogo **[!UICONTROL Nuovo plug-in]**, imposta **[!UICONTROL Autenticazione]** in modo che corrisponda alla configurazione delle azioni dell&#39;app:
+In [chatgpt.com/plugins](https://chatgpt.com/plugins), selezionare **[!UICONTROL Aggiungi]**, quindi **[!UICONTROL Aggiungi server MCP personalizzato]**. Scegli il metodo di autenticazione che corrisponde a come hai configurato le azioni dell’app:
 
 | Azioni dell&#39;app | Seleziona |
 |--------------------|--------|
